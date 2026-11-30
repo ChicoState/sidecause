@@ -31,7 +31,7 @@
     "locations:import": "node --experimental-strip-types scripts/import-geomelon.ts"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "^7.10.0",
+    "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.0",
     "glob": "^13.0.6",
     "next": "^16.4.3",
