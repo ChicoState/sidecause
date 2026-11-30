@@ -3,20 +3,27 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { auth } from '../../../auth'
+import { getPostBackLink } from './back-link'
 import { getAccessiblePostDetail, type PostDifficulty } from './detail-data'
 import { VolunteerAction } from './VolunteerAction'
 import styles from './detail.module.css'
 
 type PostDetailPageProps = {
   params: Promise<{ id: string }>
+  searchParams: Promise<{ from?: string }>
 }
 
-export default async function PostDetailPage({ params }: PostDetailPageProps) {
+export default async function PostDetailPage({
+  params,
+  searchParams,
+}: PostDetailPageProps) {
   const { id } = await params
+  const { from } = await searchParams
   const session = await auth()
   const post = await getAccessiblePostDetail(id, session?.user?.id ?? null)
 
   if (!post) notFound()
+  const backLink = getPostBackLink(from)
   const statusClassName = {
     OPEN: styles.statusOpen,
     FULL: styles.statusFull,
@@ -26,8 +33,8 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
   return (
     <main className={styles.page}>
       <article className={styles.detail}>
-        <Link className={styles.backLink} href="/posts">
-          <span aria-hidden="true">←</span> Back to posts
+        <Link className={styles.backLink} href={backLink.href}>
+          <span aria-hidden="true">←</span> {backLink.label}
         </Link>
 
         <div className={styles.columns}>
