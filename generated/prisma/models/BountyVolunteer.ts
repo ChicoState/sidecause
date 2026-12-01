@@ -20,8 +20,18 @@ export type BountyVolunteerModel = runtime.Types.Result.DefaultSelection<Prisma.
 
 export type AggregateBountyVolunteer = {
   _count: BountyVolunteerCountAggregateOutputType | null
+  _avg: BountyVolunteerAvgAggregateOutputType | null
+  _sum: BountyVolunteerSumAggregateOutputType | null
   _min: BountyVolunteerMinAggregateOutputType | null
   _max: BountyVolunteerMaxAggregateOutputType | null
+}
+
+export type BountyVolunteerAvgAggregateOutputType = {
+  xpAward: number | null
+}
+
+export type BountyVolunteerSumAggregateOutputType = {
+  xpAward: number | null
 }
 
 export type BountyVolunteerMinAggregateOutputType = {
@@ -30,6 +40,8 @@ export type BountyVolunteerMinAggregateOutputType = {
   status: $Enums.VolunteerAttendanceStatus | null
   joinedAt: Date | null
   withdrawnAt: Date | null
+  xpAward: number | null
+  xpAwardedAt: Date | null
 }
 
 export type BountyVolunteerMaxAggregateOutputType = {
@@ -38,6 +50,8 @@ export type BountyVolunteerMaxAggregateOutputType = {
   status: $Enums.VolunteerAttendanceStatus | null
   joinedAt: Date | null
   withdrawnAt: Date | null
+  xpAward: number | null
+  xpAwardedAt: Date | null
 }
 
 export type BountyVolunteerCountAggregateOutputType = {
@@ -46,9 +60,19 @@ export type BountyVolunteerCountAggregateOutputType = {
   status: number
   joinedAt: number
   withdrawnAt: number
+  xpAward: number
+  xpAwardedAt: number
   _all: number
 }
 
+
+export type BountyVolunteerAvgAggregateInputType = {
+  xpAward?: true
+}
+
+export type BountyVolunteerSumAggregateInputType = {
+  xpAward?: true
+}
 
 export type BountyVolunteerMinAggregateInputType = {
   bountyId?: true
@@ -56,6 +80,8 @@ export type BountyVolunteerMinAggregateInputType = {
   status?: true
   joinedAt?: true
   withdrawnAt?: true
+  xpAward?: true
+  xpAwardedAt?: true
 }
 
 export type BountyVolunteerMaxAggregateInputType = {
@@ -64,6 +90,8 @@ export type BountyVolunteerMaxAggregateInputType = {
   status?: true
   joinedAt?: true
   withdrawnAt?: true
+  xpAward?: true
+  xpAwardedAt?: true
 }
 
 export type BountyVolunteerCountAggregateInputType = {
@@ -72,6 +100,8 @@ export type BountyVolunteerCountAggregateInputType = {
   status?: true
   joinedAt?: true
   withdrawnAt?: true
+  xpAward?: true
+  xpAwardedAt?: true
   _all?: true
 }
 
@@ -82,43 +112,55 @@ export type BountyVolunteerAggregateArgs<ExtArgs extends runtime.Types.Extension
   where?: Prisma.BountyVolunteerWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
+   *
    * Determine the order of BountyVolunteers to fetch.
    */
   orderBy?: Prisma.BountyVolunteerOrderByWithRelationInput | Prisma.BountyVolunteerOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
+   *
    * Sets the start position
    */
   cursor?: Prisma.BountyVolunteerWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Take `±n` BountyVolunteers from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Skip the first `n` BountyVolunteers.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
+   *
    * Count returned BountyVolunteers
   **/
   _count?: true | BountyVolunteerCountAggregateInputType
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
+   *
+   * Select which fields to average
+  **/
+  _avg?: BountyVolunteerAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
+   * Select which fields to sum
+  **/
+  _sum?: BountyVolunteerSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   *
    * Select which fields to find the minimum value
   **/
   _min?: BountyVolunteerMinAggregateInputType
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
+   *
    * Select which fields to find the maximum value
   **/
   _max?: BountyVolunteerMaxAggregateInputType
@@ -143,6 +185,8 @@ export type BountyVolunteerGroupByArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   _count?: BountyVolunteerCountAggregateInputType | true
+  _avg?: BountyVolunteerAvgAggregateInputType
+  _sum?: BountyVolunteerSumAggregateInputType
   _min?: BountyVolunteerMinAggregateInputType
   _max?: BountyVolunteerMaxAggregateInputType
 }
@@ -153,7 +197,11 @@ export type BountyVolunteerGroupByOutputType = {
   status: $Enums.VolunteerAttendanceStatus
   joinedAt: Date
   withdrawnAt: Date | null
+  xpAward: number | null
+  xpAwardedAt: Date | null
   _count: BountyVolunteerCountAggregateOutputType | null
+  _avg: BountyVolunteerAvgAggregateOutputType | null
+  _sum: BountyVolunteerSumAggregateOutputType | null
   _min: BountyVolunteerMinAggregateOutputType | null
   _max: BountyVolunteerMaxAggregateOutputType | null
 }
@@ -182,6 +230,8 @@ export type BountyVolunteerWhereInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFilter<"BountyVolunteer"> | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFilter<"BountyVolunteer"> | Date | string
   withdrawnAt?: Prisma.DateTimeNullableFilter<"BountyVolunteer"> | Date | string | null
+  xpAward?: Prisma.IntNullableFilter<"BountyVolunteer"> | number | null
+  xpAwardedAt?: Prisma.DateTimeNullableFilter<"BountyVolunteer"> | Date | string | null
   bounty?: Prisma.XOR<Prisma.BountyScalarRelationFilter, Prisma.BountyWhereInput>
   volunteer?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -192,6 +242,8 @@ export type BountyVolunteerOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   withdrawnAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  xpAward?: Prisma.SortOrderInput | Prisma.SortOrder
+  xpAwardedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   bounty?: Prisma.BountyOrderByWithRelationInput
   volunteer?: Prisma.UserOrderByWithRelationInput
 }
@@ -206,6 +258,8 @@ export type BountyVolunteerWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumVolunteerAttendanceStatusFilter<"BountyVolunteer"> | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFilter<"BountyVolunteer"> | Date | string
   withdrawnAt?: Prisma.DateTimeNullableFilter<"BountyVolunteer"> | Date | string | null
+  xpAward?: Prisma.IntNullableFilter<"BountyVolunteer"> | number | null
+  xpAwardedAt?: Prisma.DateTimeNullableFilter<"BountyVolunteer"> | Date | string | null
   bounty?: Prisma.XOR<Prisma.BountyScalarRelationFilter, Prisma.BountyWhereInput>
   volunteer?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "bountyId_volunteerId">
@@ -216,9 +270,13 @@ export type BountyVolunteerOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   withdrawnAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  xpAward?: Prisma.SortOrderInput | Prisma.SortOrder
+  xpAwardedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.BountyVolunteerCountOrderByAggregateInput
+  _avg?: Prisma.BountyVolunteerAvgOrderByAggregateInput
   _max?: Prisma.BountyVolunteerMaxOrderByAggregateInput
   _min?: Prisma.BountyVolunteerMinOrderByAggregateInput
+  _sum?: Prisma.BountyVolunteerSumOrderByAggregateInput
 }
 
 export type BountyVolunteerScalarWhereWithAggregatesInput = {
@@ -230,12 +288,16 @@ export type BountyVolunteerScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusWithAggregatesFilter<"BountyVolunteer"> | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeWithAggregatesFilter<"BountyVolunteer"> | Date | string
   withdrawnAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BountyVolunteer"> | Date | string | null
+  xpAward?: Prisma.IntNullableWithAggregatesFilter<"BountyVolunteer"> | number | null
+  xpAwardedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BountyVolunteer"> | Date | string | null
 }
 
 export type BountyVolunteerCreateInput = {
   status?: $Enums.VolunteerAttendanceStatus
   joinedAt?: Date | string
   withdrawnAt?: Date | string | null
+  xpAward?: number | null
+  xpAwardedAt?: Date | string | null
   bounty: Prisma.BountyCreateNestedOneWithoutVolunteerAttendancesInput
   volunteer: Prisma.UserCreateNestedOneWithoutVolunteerAttendancesInput
 }
@@ -246,12 +308,16 @@ export type BountyVolunteerUncheckedCreateInput = {
   status?: $Enums.VolunteerAttendanceStatus
   joinedAt?: Date | string
   withdrawnAt?: Date | string | null
+  xpAward?: number | null
+  xpAwardedAt?: Date | string | null
 }
 
 export type BountyVolunteerUpdateInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFieldUpdateOperationsInput | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpAward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  xpAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bounty?: Prisma.BountyUpdateOneRequiredWithoutVolunteerAttendancesNestedInput
   volunteer?: Prisma.UserUpdateOneRequiredWithoutVolunteerAttendancesNestedInput
 }
@@ -262,6 +328,8 @@ export type BountyVolunteerUncheckedUpdateInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFieldUpdateOperationsInput | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpAward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  xpAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BountyVolunteerCreateManyInput = {
@@ -270,12 +338,16 @@ export type BountyVolunteerCreateManyInput = {
   status?: $Enums.VolunteerAttendanceStatus
   joinedAt?: Date | string
   withdrawnAt?: Date | string | null
+  xpAward?: number | null
+  xpAwardedAt?: Date | string | null
 }
 
 export type BountyVolunteerUpdateManyMutationInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFieldUpdateOperationsInput | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpAward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  xpAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BountyVolunteerUncheckedUpdateManyInput = {
@@ -284,6 +356,8 @@ export type BountyVolunteerUncheckedUpdateManyInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFieldUpdateOperationsInput | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpAward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  xpAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BountyVolunteerListRelationFilter = {
@@ -307,6 +381,12 @@ export type BountyVolunteerCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   withdrawnAt?: Prisma.SortOrder
+  xpAward?: Prisma.SortOrder
+  xpAwardedAt?: Prisma.SortOrder
+}
+
+export type BountyVolunteerAvgOrderByAggregateInput = {
+  xpAward?: Prisma.SortOrder
 }
 
 export type BountyVolunteerMaxOrderByAggregateInput = {
@@ -315,6 +395,8 @@ export type BountyVolunteerMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   withdrawnAt?: Prisma.SortOrder
+  xpAward?: Prisma.SortOrder
+  xpAwardedAt?: Prisma.SortOrder
 }
 
 export type BountyVolunteerMinOrderByAggregateInput = {
@@ -323,6 +405,12 @@ export type BountyVolunteerMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   joinedAt?: Prisma.SortOrder
   withdrawnAt?: Prisma.SortOrder
+  xpAward?: Prisma.SortOrder
+  xpAwardedAt?: Prisma.SortOrder
+}
+
+export type BountyVolunteerSumOrderByAggregateInput = {
+  xpAward?: Prisma.SortOrder
 }
 
 export type BountyVolunteerCreateNestedManyWithoutVolunteerInput = {
@@ -417,6 +505,8 @@ export type BountyVolunteerCreateWithoutVolunteerInput = {
   status?: $Enums.VolunteerAttendanceStatus
   joinedAt?: Date | string
   withdrawnAt?: Date | string | null
+  xpAward?: number | null
+  xpAwardedAt?: Date | string | null
   bounty: Prisma.BountyCreateNestedOneWithoutVolunteerAttendancesInput
 }
 
@@ -425,6 +515,8 @@ export type BountyVolunteerUncheckedCreateWithoutVolunteerInput = {
   status?: $Enums.VolunteerAttendanceStatus
   joinedAt?: Date | string
   withdrawnAt?: Date | string | null
+  xpAward?: number | null
+  xpAwardedAt?: Date | string | null
 }
 
 export type BountyVolunteerCreateOrConnectWithoutVolunteerInput = {
@@ -462,12 +554,16 @@ export type BountyVolunteerScalarWhereInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFilter<"BountyVolunteer"> | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFilter<"BountyVolunteer"> | Date | string
   withdrawnAt?: Prisma.DateTimeNullableFilter<"BountyVolunteer"> | Date | string | null
+  xpAward?: Prisma.IntNullableFilter<"BountyVolunteer"> | number | null
+  xpAwardedAt?: Prisma.DateTimeNullableFilter<"BountyVolunteer"> | Date | string | null
 }
 
 export type BountyVolunteerCreateWithoutBountyInput = {
   status?: $Enums.VolunteerAttendanceStatus
   joinedAt?: Date | string
   withdrawnAt?: Date | string | null
+  xpAward?: number | null
+  xpAwardedAt?: Date | string | null
   volunteer: Prisma.UserCreateNestedOneWithoutVolunteerAttendancesInput
 }
 
@@ -476,6 +572,8 @@ export type BountyVolunteerUncheckedCreateWithoutBountyInput = {
   status?: $Enums.VolunteerAttendanceStatus
   joinedAt?: Date | string
   withdrawnAt?: Date | string | null
+  xpAward?: number | null
+  xpAwardedAt?: Date | string | null
 }
 
 export type BountyVolunteerCreateOrConnectWithoutBountyInput = {
@@ -509,12 +607,16 @@ export type BountyVolunteerCreateManyVolunteerInput = {
   status?: $Enums.VolunteerAttendanceStatus
   joinedAt?: Date | string
   withdrawnAt?: Date | string | null
+  xpAward?: number | null
+  xpAwardedAt?: Date | string | null
 }
 
 export type BountyVolunteerUpdateWithoutVolunteerInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFieldUpdateOperationsInput | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpAward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  xpAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   bounty?: Prisma.BountyUpdateOneRequiredWithoutVolunteerAttendancesNestedInput
 }
 
@@ -523,6 +625,8 @@ export type BountyVolunteerUncheckedUpdateWithoutVolunteerInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFieldUpdateOperationsInput | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpAward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  xpAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BountyVolunteerUncheckedUpdateManyWithoutVolunteerInput = {
@@ -530,6 +634,8 @@ export type BountyVolunteerUncheckedUpdateManyWithoutVolunteerInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFieldUpdateOperationsInput | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpAward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  xpAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BountyVolunteerCreateManyBountyInput = {
@@ -537,12 +643,16 @@ export type BountyVolunteerCreateManyBountyInput = {
   status?: $Enums.VolunteerAttendanceStatus
   joinedAt?: Date | string
   withdrawnAt?: Date | string | null
+  xpAward?: number | null
+  xpAwardedAt?: Date | string | null
 }
 
 export type BountyVolunteerUpdateWithoutBountyInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFieldUpdateOperationsInput | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpAward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  xpAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   volunteer?: Prisma.UserUpdateOneRequiredWithoutVolunteerAttendancesNestedInput
 }
 
@@ -551,6 +661,8 @@ export type BountyVolunteerUncheckedUpdateWithoutBountyInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFieldUpdateOperationsInput | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpAward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  xpAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type BountyVolunteerUncheckedUpdateManyWithoutBountyInput = {
@@ -558,6 +670,8 @@ export type BountyVolunteerUncheckedUpdateManyWithoutBountyInput = {
   status?: Prisma.EnumVolunteerAttendanceStatusFieldUpdateOperationsInput | $Enums.VolunteerAttendanceStatus
   joinedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   withdrawnAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpAward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  xpAwardedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -568,6 +682,8 @@ export type BountyVolunteerSelect<ExtArgs extends runtime.Types.Extensions.Inter
   status?: boolean
   joinedAt?: boolean
   withdrawnAt?: boolean
+  xpAward?: boolean
+  xpAwardedAt?: boolean
   bounty?: boolean | Prisma.BountyDefaultArgs<ExtArgs>
   volunteer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bountyVolunteer"]>
@@ -578,6 +694,8 @@ export type BountyVolunteerSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   status?: boolean
   joinedAt?: boolean
   withdrawnAt?: boolean
+  xpAward?: boolean
+  xpAwardedAt?: boolean
   bounty?: boolean | Prisma.BountyDefaultArgs<ExtArgs>
   volunteer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bountyVolunteer"]>
@@ -588,6 +706,8 @@ export type BountyVolunteerSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   status?: boolean
   joinedAt?: boolean
   withdrawnAt?: boolean
+  xpAward?: boolean
+  xpAwardedAt?: boolean
   bounty?: boolean | Prisma.BountyDefaultArgs<ExtArgs>
   volunteer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["bountyVolunteer"]>
@@ -598,9 +718,11 @@ export type BountyVolunteerSelectScalar = {
   status?: boolean
   joinedAt?: boolean
   withdrawnAt?: boolean
+  xpAward?: boolean
+  xpAwardedAt?: boolean
 }
 
-export type BountyVolunteerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"bountyId" | "volunteerId" | "status" | "joinedAt" | "withdrawnAt", ExtArgs["result"]["bountyVolunteer"]>
+export type BountyVolunteerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"bountyId" | "volunteerId" | "status" | "joinedAt" | "withdrawnAt" | "xpAward" | "xpAwardedAt", ExtArgs["result"]["bountyVolunteer"]>
 export type BountyVolunteerInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   bounty?: boolean | Prisma.BountyDefaultArgs<ExtArgs>
   volunteer?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -626,6 +748,8 @@ export type $BountyVolunteerPayload<ExtArgs extends runtime.Types.Extensions.Int
     status: $Enums.VolunteerAttendanceStatus
     joinedAt: Date
     withdrawnAt: Date | null
+    xpAward: number | null
+    xpAwardedAt: Date | null
   }, ExtArgs["result"]["bountyVolunteer"]>
   composites: {}
 }
@@ -705,13 +829,13 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    * @example
    * // Get all BountyVolunteers
    * const bountyVolunteers = await prisma.bountyVolunteer.findMany()
-   * 
+   *
    * // Get first 10 BountyVolunteers
    * const bountyVolunteers = await prisma.bountyVolunteer.findMany({ take: 10 })
-   * 
+   *
    * // Only select the `bountyId`
    * const bountyVolunteerWithBountyIdOnly = await prisma.bountyVolunteer.findMany({ select: { bountyId: true } })
-   * 
+   *
    */
   findMany<T extends BountyVolunteerFindManyArgs>(args?: Prisma.SelectSubset<T, BountyVolunteerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -725,7 +849,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... data to create a BountyVolunteer
    *   }
    * })
-   * 
+   *
    */
   create<T extends BountyVolunteerCreateArgs>(args: Prisma.SelectSubset<T, BountyVolunteerCreateArgs<ExtArgs>>): Prisma.Prisma__BountyVolunteerClient<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -753,7 +877,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   ]
    * })
-   * 
+   *
    * // Create many BountyVolunteers and only return the `bountyId`
    * const bountyVolunteerWithBountyIdOnly = await prisma.bountyVolunteer.createManyAndReturn({
    *   select: { bountyId: true },
@@ -763,7 +887,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    * })
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * 
+   *
    */
   createManyAndReturn<T extends BountyVolunteerCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, BountyVolunteerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -777,7 +901,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... filter to delete one BountyVolunteer
    *   }
    * })
-   * 
+   *
    */
   delete<T extends BountyVolunteerDeleteArgs>(args: Prisma.SelectSubset<T, BountyVolunteerDeleteArgs<ExtArgs>>): Prisma.Prisma__BountyVolunteerClient<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -794,7 +918,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   }
    * })
-   * 
+   *
    */
   update<T extends BountyVolunteerUpdateArgs>(args: Prisma.SelectSubset<T, BountyVolunteerUpdateArgs<ExtArgs>>): Prisma.Prisma__BountyVolunteerClient<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -808,7 +932,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide filter here
    *   }
    * })
-   * 
+   *
    */
   deleteMany<T extends BountyVolunteerDeleteManyArgs>(args?: Prisma.SelectSubset<T, BountyVolunteerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
@@ -827,7 +951,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   }
    * })
-   * 
+   *
    */
   updateMany<T extends BountyVolunteerUpdateManyArgs>(args: Prisma.SelectSubset<T, BountyVolunteerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
@@ -844,7 +968,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   ]
    * })
-   * 
+   *
    * // Update zero or more BountyVolunteers and only return the `bountyId`
    * const bountyVolunteerWithBountyIdOnly = await prisma.bountyVolunteer.updateManyAndReturn({
    *   select: { bountyId: true },
@@ -857,7 +981,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    * })
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   * 
+   *
    */
   updateManyAndReturn<T extends BountyVolunteerUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, BountyVolunteerUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -946,7 +1070,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     _all: true
    *   },
    * })
-   * 
+   *
   **/
   groupBy<
     T extends BountyVolunteerGroupByArgs,
@@ -1056,6 +1180,8 @@ export interface BountyVolunteerFieldRefs {
   readonly status: Prisma.FieldRef<"BountyVolunteer", 'VolunteerAttendanceStatus'>
   readonly joinedAt: Prisma.FieldRef<"BountyVolunteer", 'DateTime'>
   readonly withdrawnAt: Prisma.FieldRef<"BountyVolunteer", 'DateTime'>
+  readonly xpAward: Prisma.FieldRef<"BountyVolunteer", 'Int'>
+  readonly xpAwardedAt: Prisma.FieldRef<"BountyVolunteer", 'DateTime'>
 }
     
 
@@ -1126,31 +1252,31 @@ export type BountyVolunteerFindFirstArgs<ExtArgs extends runtime.Types.Extension
   where?: Prisma.BountyVolunteerWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
+   *
    * Determine the order of BountyVolunteers to fetch.
    */
   orderBy?: Prisma.BountyVolunteerOrderByWithRelationInput | Prisma.BountyVolunteerOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
+   *
    * Sets the position for searching for BountyVolunteers.
    */
   cursor?: Prisma.BountyVolunteerWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Take `±n` BountyVolunteers from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Skip the first `n` BountyVolunteers.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
+   *
    * Filter by unique combinations of BountyVolunteers.
    */
   distinct?: Prisma.BountyVolunteerScalarFieldEnum | Prisma.BountyVolunteerScalarFieldEnum[]
@@ -1178,31 +1304,31 @@ export type BountyVolunteerFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.BountyVolunteerWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
+   *
    * Determine the order of BountyVolunteers to fetch.
    */
   orderBy?: Prisma.BountyVolunteerOrderByWithRelationInput | Prisma.BountyVolunteerOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
+   *
    * Sets the position for searching for BountyVolunteers.
    */
   cursor?: Prisma.BountyVolunteerWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Take `±n` BountyVolunteers from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Skip the first `n` BountyVolunteers.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
+   *
    * Filter by unique combinations of BountyVolunteers.
    */
   distinct?: Prisma.BountyVolunteerScalarFieldEnum | Prisma.BountyVolunteerScalarFieldEnum[]
@@ -1230,31 +1356,31 @@ export type BountyVolunteerFindManyArgs<ExtArgs extends runtime.Types.Extensions
   where?: Prisma.BountyVolunteerWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   * 
+   *
    * Determine the order of BountyVolunteers to fetch.
    */
   orderBy?: Prisma.BountyVolunteerOrderByWithRelationInput | Prisma.BountyVolunteerOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   * 
+   *
    * Sets the position for listing BountyVolunteers.
    */
   cursor?: Prisma.BountyVolunteerWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Take `±n` BountyVolunteers from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   * 
+   *
    * Skip the first `n` BountyVolunteers.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   * 
+   *
    * Filter by unique combinations of BountyVolunteers.
    */
   distinct?: Prisma.BountyVolunteerScalarFieldEnum | Prisma.BountyVolunteerScalarFieldEnum[]

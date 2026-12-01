@@ -1,11 +1,14 @@
+import type { BountyDifficulty } from '../../../lib/bounty-xp'
 import styles from './create.module.css'
 
 export function CreatePostSpecifications({
   pending,
   error,
+  xpPreview,
 }: {
   pending: boolean
   error: string
+  xpPreview: { amount: number; difficulty: BountyDifficulty } | null
 }) {
   return (
     <aside className={styles.details} aria-label="Post specifications">
@@ -37,7 +40,7 @@ export function CreatePostSpecifications({
         </div>
         <div className={styles.specification}>
           <dt>
-            <label htmlFor="scheduledAt">Date and time</label>
+            <label htmlFor="scheduledAt">Start date and time</label>
           </dt>
           <dd>
             <input
@@ -50,12 +53,12 @@ export function CreatePostSpecifications({
         </div>
         <div className={styles.specification}>
           <dt>
-            <label htmlFor="deadline">Sign-up deadline</label>
+            <label htmlFor="expectedEndAt">Expected end date and time</label>
           </dt>
           <dd>
             <input
-              id="deadline"
-              name="deadline"
+              id="expectedEndAt"
+              name="expectedEndAt"
               required
               type="datetime-local"
             />
@@ -76,20 +79,21 @@ export function CreatePostSpecifications({
           </dd>
         </div>
         <div className={styles.specification}>
-          <dt>
-            <label htmlFor="difficulty">Difficulty</label>
-          </dt>
+          <dt>Experience reward</dt>
           <dd>
-            <select defaultValue="" id="difficulty" name="difficulty" required>
-              <option disabled value="">
-                Choose difficulty
-              </option>
-              <option value="EASY">Easy</option>
-              <option value="MEDIUM">Medium</option>
-              <option value="NORMAL">Normal</option>
-              <option value="HARD">Hard</option>
-              <option value="EXTRA_HARD">Extra hard</option>
-            </select>
+            <output aria-live="polite">
+              {xpPreview ? `${xpPreview.amount} XP` : 'Set start and end times'}
+            </output>
+          </dd>
+        </div>
+        <div className={styles.specification}>
+          <dt>Difficulty</dt>
+          <dd>
+            <output aria-live="polite">
+              {xpPreview
+                ? formatDifficulty(xpPreview.difficulty)
+                : 'Calculated automatically'}
+            </output>
           </dd>
         </div>
         <div className={styles.specification}>
@@ -120,4 +124,10 @@ export function CreatePostSpecifications({
       </button>
     </aside>
   )
+}
+
+function formatDifficulty(difficulty: BountyDifficulty): string {
+  return difficulty === 'EXTRA_HARD'
+    ? 'Extra hard'
+    : `${difficulty.charAt(0)}${difficulty.slice(1).toLowerCase()}`
 }

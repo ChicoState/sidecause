@@ -2,7 +2,11 @@
 
 ## Status
 
-Accepted
+Superseded by the current bounty lifecycle in [`product-spec.md`](../product-spec.md).
+
+The current product closes sign-ups at the scheduled start time and completes
+bounties automatically at the expected end time. Posters cannot mark bounties
+finished.
 
 ## Date
 

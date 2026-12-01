@@ -93,8 +93,16 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
                 <dd>{post.location}</dd>
               </div>
               <div className={styles.specification}>
-                <dt>Date and time</dt>
+                <dt>Start date and time</dt>
                 <dd>{formatSchedule(post.scheduledAt)}</dd>
+              </div>
+              <div className={styles.specification}>
+                <dt>Expected end</dt>
+                <dd>
+                  {post.expectedEndAt
+                    ? formatSchedule(post.expectedEndAt)
+                    : 'Not available'}
+                </dd>
               </div>
               <div className={styles.specification}>
                 <dt>Volunteers</dt>
@@ -109,6 +117,10 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
                 </dd>
               </div>
               <div className={styles.specification}>
+                <dt>Experience</dt>
+                <dd>{post.xpReward === null ? '—' : `${post.xpReward} XP`}</dd>
+              </div>
+              <div className={styles.specification}>
                 <dt>Pay</dt>
                 <dd>{formatPay(post.payPerVolunteer)} per volunteer</dd>
               </div>
@@ -117,6 +129,7 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
             <VolunteerAction
               attendance={post.viewerAttendance}
               bountyId={post.id}
+              canSignUp={post.canSignUp}
               signedIn={Boolean(session?.user?.id)}
               status={post.status}
             />

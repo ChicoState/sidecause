@@ -20,7 +20,8 @@ export async function GET(_request: Request, { params }: MediaRouteProps) {
     select: {
       id: true,
       status: true,
-      deadline: true,
+      scheduledAt: true,
+      expectedEndAt: true,
       posterId: true,
       maxVolunteers: true,
       volunteerAttendances: {
@@ -42,7 +43,8 @@ export async function GET(_request: Request, { params }: MediaRouteProps) {
     !bounty ||
     !canViewBounty({
       status: bounty.status,
-      deadline: bounty.deadline,
+      scheduledAt: bounty.scheduledAt,
+      expectedEndAt: bounty.expectedEndAt,
       posterId: bounty.posterId,
       viewerId,
       viewerAttendance: bounty.volunteerAttendances[0]?.status ?? null,

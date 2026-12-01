@@ -66,6 +66,15 @@ describe('bounty schema', () => {
       'Bounty_coordinates_paired',
       'Bounty_pay_per_volunteer_non_negative',
     ])
+
+    const columns = await client.query<{ column_name: string }>(
+      `SELECT column_name FROM information_schema.columns
+       WHERE table_schema = 'public' AND table_name = 'Bounty'`,
+    )
+    const bountyColumns = new Set(columns.rows.map((row) => row.column_name))
+    expect(bountyColumns.has('deadline')).toBe(false)
+    expect(bountyColumns.has('expectedEndAt')).toBe(true)
+    expect(bountyColumns.has('xpReward')).toBe(true)
   })
 
   it('rejects invalid pay, coordinate, and withdrawal states', async () => {
@@ -93,10 +102,10 @@ describe('bounty schema', () => {
         client.query(
           `INSERT INTO "Bounty" (
             "id", "title", "description", "locationLabel", "scheduledAt",
-            "deadline", "maxVolunteers", "payPerVolunteer", "difficulty", "posterId", "updatedAt"
+            "expectedEndAt", "xpReward", "maxVolunteers", "payPerVolunteer", "difficulty", "posterId", "updatedAt"
           ) VALUES (
             $1, 'Invalid capacity', 'Test record', 'Test location', CURRENT_TIMESTAMP,
-            CURRENT_TIMESTAMP, 1, -1.00, 'NORMAL', $2, CURRENT_TIMESTAMP
+            CURRENT_TIMESTAMP + INTERVAL '1 hour', 10, 1, -1.00, 'NORMAL', $2, CURRENT_TIMESTAMP
           )`,
           [`invalid-pay-${randomUUID()}`, posterId],
         ),
@@ -113,10 +122,10 @@ describe('bounty schema', () => {
         client.query(
           `INSERT INTO "Bounty" (
             "id", "title", "description", "locationLabel", "latitude", "scheduledAt",
-            "deadline", "maxVolunteers", "payPerVolunteer", "difficulty", "posterId", "updatedAt"
+            "expectedEndAt", "xpReward", "maxVolunteers", "payPerVolunteer", "difficulty", "posterId", "updatedAt"
           ) VALUES (
             $1, 'Invalid coordinates', 'Test record', 'Test location', 39.7285,
-            CURRENT_TIMESTAMP, CURRENT_TIMESTAMP, 2, 0.00, 'NORMAL', $2, CURRENT_TIMESTAMP
+            CURRENT_TIMESTAMP, CURRENT_TIMESTAMP + INTERVAL '1 hour', 10, 2, 0.00, 'NORMAL', $2, CURRENT_TIMESTAMP
           )`,
           [`invalid-coordinates-${randomUUID()}`, posterId],
         ),
@@ -130,10 +139,10 @@ describe('bounty schema', () => {
       await client.query(
         `INSERT INTO "Bounty" (
           "id", "title", "description", "locationLabel", "scheduledAt",
-            "deadline", "maxVolunteers", "payPerVolunteer", "difficulty", "posterId", "updatedAt"
+            "expectedEndAt", "xpReward", "maxVolunteers", "payPerVolunteer", "difficulty", "posterId", "updatedAt"
         ) VALUES (
           $1, 'Valid task', 'Test record', 'Test location', CURRENT_TIMESTAMP,
-          CURRENT_TIMESTAMP, 2, 0.00, 'NORMAL', $2, CURRENT_TIMESTAMP
+          CURRENT_TIMESTAMP + INTERVAL '1 hour', 10, 2, 0.00, 'NORMAL', $2, CURRENT_TIMESTAMP
         )`,
         [bountyId, posterId],
       )

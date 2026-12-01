@@ -16,13 +16,16 @@ export type PostDetailData = {
   imageUrl: string | null
   status: 'OPEN' | 'FULL' | 'FINISHED'
   scheduledAt: Date
+  expectedEndAt: Date | null
   payPerVolunteer: number
+  xpReward: number | null
   difficulty: PostDifficulty
   maximumVolunteers: number
   currentVolunteers: number
   posterName: string
   posterEmail: string | null
   viewerAttendance: 'JOINED' | 'WITHDRAWN' | null
+  canSignUp: boolean
   skills: PostRequirement[]
   equipment: PostRequirement[]
 }
@@ -37,12 +40,14 @@ export interface PostDetailSource {
 const databaseSource: PostDetailSource = {
   async findAccessiblePost(id, viewerId) {
     const { prisma } = await import('../../../lib/prisma')
+    const now = new Date()
     const bounty = await prisma.bounty.findUnique({
       where: { id },
       select: {
         id: true,
         status: true,
-        deadline: true,
+        expectedEndAt: true,
+        xpReward: true,
         posterId: true,
         title: true,
         description: true,
@@ -86,12 +91,14 @@ const databaseSource: PostDetailSource = {
     if (
       !canViewBounty({
         status: bounty.status,
-        deadline: bounty.deadline,
+        scheduledAt: bounty.scheduledAt,
+        expectedEndAt: bounty.expectedEndAt,
         posterId: bounty.posterId,
         viewerId,
         viewerAttendance,
         currentVolunteers,
         maximumVolunteers: bounty.maxVolunteers,
+        now,
       })
     ) {
       return null
@@ -117,13 +124,20 @@ const databaseSource: PostDetailSource = {
       imageUrl: getSafeImageUrl(bounty.imageUrl),
       status: bounty.status,
       scheduledAt: bounty.scheduledAt,
+      expectedEndAt: bounty.expectedEndAt,
       payPerVolunteer: Number(bounty.payPerVolunteer),
+      xpReward: bounty.xpReward,
       difficulty: bounty.difficulty,
       maximumVolunteers: bounty.maxVolunteers,
       currentVolunteers,
       posterName: bounty.poster.displayName,
       posterEmail,
       viewerAttendance,
+      canSignUp:
+        bounty.status === 'OPEN' &&
+        bounty.expectedEndAt !== null &&
+        bounty.scheduledAt > now &&
+        currentVolunteers < bounty.maxVolunteers,
       skills: bounty.skillRequirements,
       equipment: bounty.equipmentRequirements,
     }
