@@ -77,7 +77,8 @@ model Bounty {
   latitude              Decimal?                     @db.Decimal(9, 6)
   longitude             Decimal?                     @db.Decimal(9, 6)
   scheduledAt           DateTime
-  deadline              DateTime
+  expectedEndAt         DateTime?
+  xpReward              Int?
   maxVolunteers         Int
   payPerVolunteer       Decimal                      @db.Decimal(10, 2)
   difficulty            BountyDifficulty
@@ -94,7 +95,7 @@ model Bounty {
   equipmentRequirements BountyEquipmentRequirement[]
 
   @@index([posterId])
-  @@index([status, deadline])
+  @@index([status, expectedEndAt])
   @@index([scheduledAt])
 }
 
@@ -104,6 +105,8 @@ model BountyVolunteer {
   status      VolunteerAttendanceStatus @default(JOINED)
   joinedAt    DateTime                  @default(now())
   withdrawnAt DateTime?
+  xpAward     Int?
+  xpAwardedAt DateTime?
   bounty      Bounty                    @relation(fields: [bountyId], references: [id], onDelete: Cascade)
   volunteer   User                      @relation(fields: [volunteerId], references: [id], onDelete: Cascade)
 

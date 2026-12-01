@@ -3,16 +3,61 @@
 import { useState, type FormEvent } from 'react'
 import { useRouter } from 'next/navigation'
 
+import {
+  calculateBountyXp,
+  getBountyDifficulty,
+  type BountyDifficulty,
+} from '../../../lib/bounty-xp'
 import { CreatePostSpecifications } from './CreatePostSpecifications'
+import { SkillCatalogEditor } from './SkillCatalogEditor'
 import { RequirementEditor, type RequirementRow } from './RequirementEditor'
 import styles from './create.module.css'
 
 export function CreatePostForm({ accountEmail }: { accountEmail: string }) {
   const router = useRouter()
-  const [skills, setSkills] = useState<RequirementRow[]>([{ id: 0 }])
   const [equipment, setEquipment] = useState<RequirementRow[]>([{ id: 0 }])
   const [pending, setPending] = useState(false)
   const [error, setError] = useState('')
+  const [xpPreview, setXpPreview] = useState<{
+    amount: number
+    difficulty: BountyDifficulty
+  } | null>(null)
+
+  function updateXpPreview(form: HTMLFormElement) {
+    const data = new FormData(form)
+    const startValue = data.get('scheduledAt')
+    const endValue = data.get('expectedEndAt')
+    if (
+      typeof startValue !== 'string' ||
+      typeof endValue !== 'string' ||
+      !startValue ||
+      !endValue
+    ) {
+      setXpPreview(null)
+      return
+    }
+
+    const start = new Date(startValue)
+    const end = new Date(endValue)
+    if (
+      Number.isNaN(start.getTime()) ||
+      Number.isNaN(end.getTime()) ||
+      end <= start
+    ) {
+      setXpPreview(null)
+      return
+    }
+
+    try {
+      const skills = data
+        .getAll('skillName')
+        .filter((value): value is string => typeof value === 'string')
+      const amount = calculateBountyXp(start, end, skills)
+      setXpPreview({ amount, difficulty: getBountyDifficulty(amount) })
+    } catch {
+      setXpPreview(null)
+    }
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -20,7 +65,7 @@ export function CreatePostForm({ accountEmail }: { accountEmail: string }) {
 
     const form = event.currentTarget
     const data = new FormData(form)
-    for (const fieldName of ['scheduledAt', 'deadline']) {
+    for (const fieldName of ['scheduledAt', 'expectedEndAt']) {
       const localDateTime = data.get(fieldName)
       if (typeof localDateTime === 'string' && localDateTime) {
         const date = new Date(localDateTime)
@@ -77,7 +122,11 @@ export function CreatePostForm({ accountEmail }: { accountEmail: string }) {
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form
+      className={styles.form}
+      onChange={(event) => updateXpPreview(event.currentTarget)}
+      onSubmit={handleSubmit}
+    >
       <div className={styles.columns}>
         <section
           className={styles.primary}
@@ -114,13 +163,7 @@ export function CreatePostForm({ accountEmail }: { accountEmail: string }) {
             aria-labelledby="requirements-title"
           >
             <h2 id="requirements-title">What you’ll need</h2>
-            <RequirementEditor
-              label="Skills"
-              name="skill"
-              onAdd={() => addRequirement(skills, setSkills)}
-              onRemove={(id) => removeRequirement(skills, setSkills, id)}
-              rows={skills}
-            />
+            <SkillCatalogEditor />
             <RequirementEditor
               label="Equipment"
               name="equipment"
@@ -131,7 +174,11 @@ export function CreatePostForm({ accountEmail }: { accountEmail: string }) {
           </section>
         </section>
 
-        <CreatePostSpecifications error={error} pending={pending} />
+        <CreatePostSpecifications
+          error={error}
+          pending={pending}
+          xpPreview={xpPreview}
+        />
       </div>
     </form>
   )

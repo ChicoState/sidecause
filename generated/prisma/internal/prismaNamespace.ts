@@ -942,7 +942,8 @@ export const BountyScalarFieldEnum = {
   latitude: 'latitude',
   longitude: 'longitude',
   scheduledAt: 'scheduledAt',
-  deadline: 'deadline',
+  expectedEndAt: 'expectedEndAt',
+  xpReward: 'xpReward',
   maxVolunteers: 'maxVolunteers',
   payPerVolunteer: 'payPerVolunteer',
   difficulty: 'difficulty',
@@ -963,7 +964,9 @@ export const BountyVolunteerScalarFieldEnum = {
   volunteerId: 'volunteerId',
   status: 'status',
   joinedAt: 'joinedAt',
-  withdrawnAt: 'withdrawnAt'
+  withdrawnAt: 'withdrawnAt',
+  xpAward: 'xpAward',
+  xpAwardedAt: 'xpAwardedAt'
 } as const
 
 export type BountyVolunteerScalarFieldEnum = (typeof BountyVolunteerScalarFieldEnum)[keyof typeof BountyVolunteerScalarFieldEnum]

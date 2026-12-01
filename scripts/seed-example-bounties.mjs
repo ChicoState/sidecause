@@ -4,6 +4,7 @@ import { randomUUID } from 'node:crypto'
 import { Pool } from 'pg'
 
 import { hashPassword } from '../lib/auth/password.ts'
+import { calculateBountyXp, getBountyDifficulty } from '../lib/bounty-xp.ts'
 
 const databaseUrl = process.env.DATABASE_URL
 
@@ -24,6 +25,7 @@ if (!localDatabaseHosts.has(databaseHost)) {
 }
 
 const pool = new Pool({ connectionString: databaseUrl })
+const resetLocalData = process.argv.includes('--reset-local')
 const examples = [
   {
     id: 'example-cedar-grove-cleanup',
@@ -33,7 +35,8 @@ const examples = [
     imageUrl: '/posts/cedar-grove-cleanup.svg',
     daysUntilScheduled: 7,
     maxVolunteers: 8,
-    difficulty: 'EASY',
+    durationHours: 1,
+    skills: ['Manual Labor'],
   },
   {
     id: 'example-food-pantry-sorting',
@@ -43,7 +46,8 @@ const examples = [
     imageUrl: '/posts/food-pantry-sorting.svg',
     daysUntilScheduled: 14,
     maxVolunteers: 6,
-    difficulty: 'NORMAL',
+    durationHours: 2,
+    skills: ['Cooking and Food Service'],
   },
   {
     id: 'example-community-garden',
@@ -53,7 +57,8 @@ const examples = [
     imageUrl: '/posts/community-garden.svg',
     daysUntilScheduled: 21,
     maxVolunteers: 5,
-    difficulty: 'HARD',
+    durationHours: 3,
+    skills: ['Construction'],
   },
 ]
 
@@ -68,6 +73,11 @@ const client = await pool.connect()
 
 try {
   await client.query('BEGIN')
+
+  if (resetLocalData) {
+    await client.query('DELETE FROM "Bounty"')
+    await client.query('DELETE FROM "User"')
+  }
 
   const existingPoster = await client.query(
     'SELECT "id" FROM "User" WHERE "email" = $1',
@@ -97,21 +107,30 @@ try {
 
   for (const example of examples) {
     const scheduledAt = scheduledDate(example.daysUntilScheduled)
-    const deadline = new Date(scheduledAt.getTime() - 24 * 60 * 60 * 1000)
+    const expectedEndAt = new Date(
+      scheduledAt.getTime() + example.durationHours * 60 * 60 * 1000,
+    )
+    const xpReward = calculateBountyXp(
+      scheduledAt,
+      expectedEndAt,
+      example.skills,
+    )
+    const difficulty = getBountyDifficulty(xpReward)
 
     await client.query(
       `INSERT INTO "Bounty" (
          "id", "title", "description", "locationLabel", "imageUrl",
-         "scheduledAt", "deadline", "maxVolunteers", "payPerVolunteer",
+         "scheduledAt", "expectedEndAt", "xpReward", "maxVolunteers", "payPerVolunteer",
          "difficulty", "status", "posterId", "createdAt", "updatedAt"
-       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 0, $9, 'OPEN', $10, NOW(), NOW())
+       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 0, $10, 'OPEN', $11, NOW(), NOW())
        ON CONFLICT ("id") DO UPDATE SET
          "title" = EXCLUDED."title",
          "description" = EXCLUDED."description",
          "locationLabel" = EXCLUDED."locationLabel",
          "imageUrl" = EXCLUDED."imageUrl",
          "scheduledAt" = EXCLUDED."scheduledAt",
-         "deadline" = EXCLUDED."deadline",
+         "expectedEndAt" = EXCLUDED."expectedEndAt",
+         "xpReward" = EXCLUDED."xpReward",
          "maxVolunteers" = EXCLUDED."maxVolunteers",
          "payPerVolunteer" = EXCLUDED."payPerVolunteer",
          "difficulty" = EXCLUDED."difficulty",
@@ -125,16 +144,31 @@ try {
         example.locationLabel,
         example.imageUrl,
         scheduledAt,
-        deadline,
+        expectedEndAt,
+        xpReward,
         example.maxVolunteers,
-        example.difficulty,
+        difficulty,
         posterId,
       ],
     )
+
+    await client.query(
+      `DELETE FROM "BountySkillRequirement" WHERE "bountyId" = $1`,
+      [example.id],
+    )
+    for (const name of example.skills) {
+      await client.query(
+        `INSERT INTO "BountySkillRequirement" ("id", "bountyId", "name", "level")
+         VALUES ($1, $2, $3, 'REQUIRED')`,
+        [randomUUID(), example.id, name],
+      )
+    }
   }
 
   await client.query('COMMIT')
-  process.stdout.write(`Seeded ${examples.length} example bounties.\n`)
+  process.stdout.write(
+    `${resetLocalData ? 'Reset local data and created' : 'Seeded'} ${examples.length} example bounties.\n`,
+  )
 } catch (error) {
   await client.query('ROLLBACK')
   throw error

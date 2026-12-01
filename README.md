@@ -60,7 +60,7 @@ This repository contains the development foundation and initial App Router shell
    npm run docker:down
    ```
 
-Start the App Router shell locally with `npm run dev`, and create a production build with `npm run build`. `npm run test:e2e` remains deferred until browser workflows exist. The `app` Compose profile is intentionally not started by default; use `docker compose --profile app up --build` when you want to run the full local stack in containers.
+Start the app locally with `npm run dev`, and create a production build with `npm run build`. `npm run test:e2e` starts the local Next.js server automatically unless `PLAYWRIGHT_BASE_URL` points to an existing server. The browser tests use the local PostgreSQL configuration from `.env`, so start the services and apply migrations before running them. On Linux, install Chromium and its system libraries once with `npx playwright install --with-deps chromium`; on macOS or Windows, use `npx playwright install chromium`. The `app` Compose profile is intentionally not started by default; use `docker compose --profile app up --build` when you want to run the full local stack in containers.
 
 To install dependencies, start local services, and launch the development server in one command, run:
 
@@ -78,11 +78,11 @@ npm run prisma:migrate -- --name describe_the_change
 
 Use `npm run prisma:deploy` to apply reviewed migrations to the local development database. For a remote deployment, run it only in a controlled workflow against the approved target—never against production from a workstation.
 
-`npm run db:seed:examples` inserts or refreshes three local example bounties and a demo poster. It refuses database hosts other than localhost or the local Compose service, and can be rerun without duplicating the examples.
+`npm run db:seed:examples` inserts or refreshes three local example bounties and a demo poster. It refuses database hosts other than localhost or the local Compose service, and can be rerun without duplicating the examples. `npm run db:reset-local:examples` is a separate local-only reset: it deletes every bounty and account in the configured local database, then recreates the synthetic poster and example bounties. It has the same local-host guard.
 
 ## CI and GitHub configuration
 
-Pull requests run formatting, linting, TypeScript, the current Vitest coverage harness, Gitleaks, and CodeQL. The Next.js build is now available locally; the integration suite and Playwright suite remain deferred until their workflows exist. Configure branch protection to require those completed checks and a review.
+Pull requests run formatting, linting, TypeScript, the current Vitest coverage harness, Gitleaks, and CodeQL. The integration and Playwright suites are available locally; CI does not run them yet. Configure branch protection to require the completed checks and a review.
 
 Dependabot checks npm, Docker, and GitHub Actions dependencies weekly. Releases are intentionally blocked until a container registry and managed container host are selected. Before enabling release publishing/deployment, create a protected GitHub `production` environment and supply `CONTAINER_REGISTRY_TOKEN`, `CLOUD_DEPLOY_CREDENTIALS`, `DATABASE_URL`, `OBJECT_STORAGE_*`, and `AUTH_*` as environment-scoped secrets.
 

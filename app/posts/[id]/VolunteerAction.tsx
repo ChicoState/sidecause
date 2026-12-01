@@ -10,6 +10,7 @@ type VolunteerActionProps = {
   bountyId: string
   status: 'OPEN' | 'FULL' | 'FINISHED'
   attendance: 'JOINED' | 'WITHDRAWN' | null
+  canSignUp: boolean
   signedIn: boolean
 }
 
@@ -17,6 +18,7 @@ export function VolunteerAction({
   bountyId,
   status,
   attendance,
+  canSignUp,
   signedIn,
 }: VolunteerActionProps) {
   const router = useRouter()
@@ -34,6 +36,10 @@ export function VolunteerAction({
     label = attendance === 'JOINED' ? 'Unenroll' : 'Sign up'
     disabled = true
   } else if (status === 'FULL' && attendance !== 'JOINED') {
+    label = 'Full'
+    disabled = true
+  } else if (status === 'OPEN' && !canSignUp && attendance !== 'JOINED') {
+    label = 'Sign-ups closed'
     disabled = true
   } else if (attendance === 'JOINED') {
     label = 'Unenroll'

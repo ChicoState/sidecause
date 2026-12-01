@@ -24,6 +24,7 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
     "db:seed:examples": "node --experimental-strip-types scripts/seed-example-bounties.mjs",
+    "db:reset-local:examples": "node --experimental-strip-types scripts/seed-example-bounties.mjs --reset-local",
     "docker:up": "docker compose up -d postgres minio",
     "docker:down": "docker compose down",
     "test:smoke": "bash scripts/smoke.sh",

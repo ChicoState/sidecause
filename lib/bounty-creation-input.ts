@@ -1,3 +1,9 @@
+import {
+  bountySkills,
+  calculateBountyXp,
+  getBountyDifficulty,
+} from './bounty-xp'
+
 export const maxBountyImageBytes = 5 * 1024 * 1024
 
 const imageTypes = {
@@ -16,12 +22,13 @@ export type BountyCreationInput = {
   description: string
   location: string
   scheduledAt: Date
-  deadline: Date
+  expectedEndAt: Date
   latitude: number | null
   longitude: number | null
   maximumVolunteers: number
   payPerVolunteer: string
-  difficulty: 'EASY' | 'MEDIUM' | 'NORMAL' | 'HARD' | 'EXTRA_HARD'
+  xpReward: number
+  difficulty: ReturnType<typeof getBountyDifficulty>
   skills: Requirement[]
   equipment: Requirement[]
 }
@@ -33,15 +40,14 @@ export function parseBountyCreationInput(
   const description = getText(formData, 'description').trim()
   const location = getText(formData, 'location').trim()
   const scheduledAt = parseDate(getText(formData, 'scheduledAt'))
-  const deadline = parseDate(getText(formData, 'deadline'))
+  const expectedEndAt = parseDate(getText(formData, 'expectedEndAt'))
   const latitudeValue = getText(formData, 'latitude').trim()
   const longitudeValue = getText(formData, 'longitude').trim()
   const latitude = latitudeValue ? Number(latitudeValue) : null
   const longitude = longitudeValue ? Number(longitudeValue) : null
   const maximumVolunteers = Number(getText(formData, 'maximumVolunteers'))
   const payPerVolunteer = getText(formData, 'payPerVolunteer')
-  const difficulty = getText(formData, 'difficulty')
-  const skills = parseRequirements(formData, 'skill')
+  const parsedSkills = parseRequirements(formData, 'skill')
   const equipment = parseRequirements(formData, 'equipment')
 
   if (!title || title.length > 200) {
@@ -53,9 +59,11 @@ export function parseBountyCreationInput(
   if (!location || location.length > 500) {
     return { error: 'Enter a location up to 500 characters.' }
   }
-  if (!scheduledAt) return { error: 'Enter a valid date and time.' }
-  if (!deadline || deadline <= new Date()) {
-    return { error: 'Choose a future sign-up deadline.' }
+  if (!scheduledAt || scheduledAt <= new Date()) {
+    return { error: 'Choose a future start time.' }
+  }
+  if (!expectedEndAt || expectedEndAt <= scheduledAt) {
+    return { error: 'Choose an expected end time later than the start.' }
   }
   if (
     (latitudeValue && !longitudeValue) ||
@@ -81,25 +89,35 @@ export function parseBountyCreationInput(
   if (!/^(?:0|[1-9]\d{0,7})(?:\.\d{1,2})?$/.test(payPerVolunteer)) {
     return { error: 'Enter a non-negative pay amount with up to two decimals.' }
   }
-  if (
-    !['EASY', 'MEDIUM', 'NORMAL', 'HARD', 'EXTRA_HARD'].includes(difficulty)
-  ) {
-    return { error: 'Choose a difficulty.' }
-  }
-  if ('error' in skills) return skills
+  if ('error' in parsedSkills) return parsedSkills
   if ('error' in equipment) return equipment
+
+  const allowedSkills = new Set<string>(bountySkills.map(({ name }) => name))
+  if (parsedSkills.some(({ name }) => !allowedSkills.has(name))) {
+    return { error: 'Select skills from the fixed skill list.' }
+  }
+  const skills =
+    parsedSkills.length > 0
+      ? parsedSkills
+      : [{ name: 'Manual Labor', level: 'REQUIRED' as const }]
+  const xpReward = calculateBountyXp(
+    scheduledAt,
+    expectedEndAt,
+    skills.map(({ name }) => name),
+  )
 
   return {
     title,
     description,
     location,
     scheduledAt,
-    deadline,
+    expectedEndAt,
     latitude,
     longitude,
     maximumVolunteers,
     payPerVolunteer,
-    difficulty: difficulty as BountyCreationInput['difficulty'],
+    xpReward,
+    difficulty: getBountyDifficulty(xpReward),
     skills,
     equipment,
   }

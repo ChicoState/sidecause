@@ -8,7 +8,8 @@ export type AttendanceResult =
       code:
         | 'BOUNTY_NOT_FOUND'
         | 'BOUNTY_NOT_OPEN'
-        | 'DEADLINE_PASSED'
+        | 'START_TIME_PASSED'
+        | 'BOUNTY_ENDED'
         | 'CAPACITY_REACHED'
         | 'ALREADY_SIGNED_UP'
         | 'NOT_JOINED'
@@ -42,7 +43,12 @@ export async function joinBounty(
 
     const bounty = await tx.bounty.findUniqueOrThrow({
       where: { id: bountyId },
-      select: { status: true, deadline: true, maxVolunteers: true },
+      select: {
+        status: true,
+        scheduledAt: true,
+        expectedEndAt: true,
+        maxVolunteers: true,
+      },
     })
     const previousAttendance = await tx.bountyVolunteer.findUnique({
       where: { bountyId_volunteerId: { bountyId, volunteerId } },
@@ -63,11 +69,19 @@ export async function joinBounty(
         message: 'This opportunity is no longer open for sign-ups.',
       }
     }
-    if (bounty.deadline <= new Date()) {
+    const now = new Date()
+    if (bounty.scheduledAt <= now) {
       return {
         ok: false,
-        code: 'DEADLINE_PASSED',
-        message: 'The sign-up deadline has passed.',
+        code: 'START_TIME_PASSED',
+        message: 'This opportunity has already started.',
+      }
+    }
+    if (!bounty.expectedEndAt || bounty.expectedEndAt <= now) {
+      return {
+        ok: false,
+        code: 'BOUNTY_ENDED',
+        message: 'This opportunity cannot be joined.',
       }
     }
 
@@ -109,7 +123,7 @@ export async function withdrawFromBounty(
 
     const bounty = await tx.bounty.findUniqueOrThrow({
       where: { id: bountyId },
-      select: { status: true },
+      select: { status: true, expectedEndAt: true },
     })
     const attendance = await tx.bountyVolunteer.findUnique({
       where: { bountyId_volunteerId: { bountyId, volunteerId } },
@@ -128,6 +142,13 @@ export async function withdrawFromBounty(
         ok: false,
         code: 'BOUNTY_NOT_OPEN',
         message: 'This opportunity can no longer be changed.',
+      }
+    }
+    if (bounty.expectedEndAt && bounty.expectedEndAt <= new Date()) {
+      return {
+        ok: false,
+        code: 'BOUNTY_ENDED',
+        message: 'This opportunity has ended.',
       }
     }
 
