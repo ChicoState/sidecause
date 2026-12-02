@@ -10,6 +10,7 @@ import { updateDisplayNameAction, updateProfileDetailsAction } from './actions'
 import { initialDisplayNameFormState } from './form-state'
 import { initialProfileDetailsFormState } from './profile-details-form-state'
 import LocationCombobox from './LocationCombobox'
+import ProfileSkillsPicker from './ProfileSkillsPicker'
 import styles from './profile.module.css'
 
 type ProfileSettingsProps = {
@@ -24,6 +25,8 @@ type ProfileSettingsProps = {
   onClose: () => void
   saveState: 'idle' | 'saving' | 'saved' | 'error'
   selectedAvatar: string
+  onSkillsSaved: (skills: string[]) => void
+  selectedSkills: string[]
 }
 
 export default function ProfileSettings({
@@ -38,6 +41,8 @@ export default function ProfileSettings({
   onClose,
   saveState,
   selectedAvatar,
+  onSkillsSaved,
+  selectedSkills,
 }: ProfileSettingsProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null)
   const router = useRouter()
@@ -241,6 +246,20 @@ export default function ProfileSettings({
               {profileDetailsState.success}
             </p>
           )}
+        </div>
+
+        <div className={styles.settingGroup}>
+          <div>
+            <h3>Skills</h3>
+            <p className={styles.settingDescription}>
+              Choose the things you can help with. These presets help match you
+              with the right posts.
+            </p>
+          </div>
+          <ProfileSkillsPicker
+            onSaved={onSkillsSaved}
+            selectedSkills={selectedSkills}
+          />
         </div>
 
         <div className={styles.settingPlaceholder}>

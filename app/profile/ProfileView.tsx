@@ -8,6 +8,7 @@ import { getXpProgressPercent } from '../../lib/xp'
 
 import type { ProfilePosts } from './profile-post-data'
 import { ProfilePostSections } from './ProfilePostSections'
+import { ProfileSkillList } from './ProfileSkillsPicker'
 import ProfileSettings from './ProfileSettings'
 import styles from './profile.module.css'
 
@@ -22,6 +23,7 @@ export default function ProfileView({
   memberSince,
   posts,
   xp,
+  skills,
 }: {
   avatarId: string
   description: string | null | undefined
@@ -33,6 +35,7 @@ export default function ProfileView({
   memberSince: Date | undefined
   posts: ProfilePosts
   xp: number
+  skills: string[]
 }) {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [selectedAvatar, setSelectedAvatar] = useState(avatarId)
@@ -43,6 +46,7 @@ export default function ProfileView({
   const [profileDescription, setProfileDescription] = useState(
     description ?? '',
   )
+  const [profileSkills, setProfileSkills] = useState(skills)
   const closeSettings = useCallback(() => setSettingsOpen(false), [])
   const handleProfileDetailsSaved = useCallback(
     (nextLocation: string, nextDescription: string) => {
@@ -170,7 +174,10 @@ export default function ProfileView({
         onProfileDetailsSaved={handleProfileDetailsSaved}
         saveState={saveState}
         selectedAvatar={selectedAvatar}
+        onSkillsSaved={setProfileSkills}
+        selectedSkills={profileSkills}
       />
+      <ProfileSkillList skills={profileSkills} />
       <ProfilePostSections posts={posts} />
     </main>
   )

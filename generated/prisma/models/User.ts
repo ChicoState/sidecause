@@ -72,6 +72,7 @@ export type UserCountAggregateOutputType = {
   passwordHash: number
   avatarId: number
   xp: number
+  skills: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -124,6 +125,7 @@ export type UserCountAggregateInputType = {
   passwordHash?: true
   avatarId?: true
   xp?: true
+  skills?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -225,6 +227,7 @@ export type UserGroupByOutputType = {
   passwordHash: string
   avatarId: string
   xp: number
+  skills: string[]
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -262,6 +265,7 @@ export type UserWhereInput = {
   passwordHash?: Prisma.StringFilter<"User"> | string
   avatarId?: Prisma.StringFilter<"User"> | string
   xp?: Prisma.IntFilter<"User"> | number
+  skills?: Prisma.StringNullableListFilter<"User">
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   profileLocation?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
@@ -279,6 +283,7 @@ export type UserOrderByWithRelationInput = {
   passwordHash?: Prisma.SortOrder
   avatarId?: Prisma.SortOrder
   xp?: Prisma.SortOrder
+  skills?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   profileLocation?: Prisma.LocationOrderByWithRelationInput
@@ -299,6 +304,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   passwordHash?: Prisma.StringFilter<"User"> | string
   avatarId?: Prisma.StringFilter<"User"> | string
   xp?: Prisma.IntFilter<"User"> | number
+  skills?: Prisma.StringNullableListFilter<"User">
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   profileLocation?: Prisma.XOR<Prisma.LocationNullableScalarRelationFilter, Prisma.LocationWhereInput> | null
@@ -316,6 +322,7 @@ export type UserOrderByWithAggregationInput = {
   passwordHash?: Prisma.SortOrder
   avatarId?: Prisma.SortOrder
   xp?: Prisma.SortOrder
+  skills?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -338,6 +345,7 @@ export type UserScalarWhereWithAggregatesInput = {
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   avatarId?: Prisma.StringWithAggregatesFilter<"User"> | string
   xp?: Prisma.IntWithAggregatesFilter<"User"> | number
+  skills?: Prisma.StringNullableListFilter<"User">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -351,6 +359,7 @@ export type UserCreateInput = {
   passwordHash: string
   avatarId?: string
   xp?: number
+  skills?: Prisma.UserCreateskillsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   profileLocation?: Prisma.LocationCreateNestedOneWithoutUsersInput
@@ -368,6 +377,7 @@ export type UserUncheckedCreateInput = {
   passwordHash: string
   avatarId?: string
   xp?: number
+  skills?: Prisma.UserCreateskillsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   postedBounties?: Prisma.BountyUncheckedCreateNestedManyWithoutPosterInput
@@ -383,6 +393,7 @@ export type UserUpdateInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   avatarId?: Prisma.StringFieldUpdateOperationsInput | string
   xp?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.UserUpdateskillsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   profileLocation?: Prisma.LocationUpdateOneWithoutUsersNestedInput
@@ -400,6 +411,7 @@ export type UserUncheckedUpdateInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   avatarId?: Prisma.StringFieldUpdateOperationsInput | string
   xp?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.UserUpdateskillsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   postedBounties?: Prisma.BountyUncheckedUpdateManyWithoutPosterNestedInput
@@ -416,6 +428,7 @@ export type UserCreateManyInput = {
   passwordHash: string
   avatarId?: string
   xp?: number
+  skills?: Prisma.UserCreateskillsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -429,6 +442,7 @@ export type UserUpdateManyMutationInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   avatarId?: Prisma.StringFieldUpdateOperationsInput | string
   xp?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.UserUpdateskillsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -443,8 +457,17 @@ export type UserUncheckedUpdateManyInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   avatarId?: Prisma.StringFieldUpdateOperationsInput | string
   xp?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.UserUpdateskillsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -457,6 +480,7 @@ export type UserCountOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   avatarId?: Prisma.SortOrder
   xp?: Prisma.SortOrder
+  skills?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -512,6 +536,10 @@ export type UserScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput
 }
 
+export type UserCreateskillsInput = {
+  set: string[]
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -526,6 +554,11 @@ export type IntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
+}
+
+export type UserUpdateskillsInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -611,6 +644,7 @@ export type UserCreateWithoutProfileLocationInput = {
   passwordHash: string
   avatarId?: string
   xp?: number
+  skills?: Prisma.UserCreateskillsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   postedBounties?: Prisma.BountyCreateNestedManyWithoutPosterInput
@@ -626,6 +660,7 @@ export type UserUncheckedCreateWithoutProfileLocationInput = {
   passwordHash: string
   avatarId?: string
   xp?: number
+  skills?: Prisma.UserCreateskillsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   postedBounties?: Prisma.BountyUncheckedCreateNestedManyWithoutPosterInput
@@ -671,6 +706,7 @@ export type UserScalarWhereInput = {
   passwordHash?: Prisma.StringFilter<"User"> | string
   avatarId?: Prisma.StringFilter<"User"> | string
   xp?: Prisma.IntFilter<"User"> | number
+  skills?: Prisma.StringNullableListFilter<"User">
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
 }
@@ -684,6 +720,7 @@ export type UserCreateWithoutPostedBountiesInput = {
   passwordHash: string
   avatarId?: string
   xp?: number
+  skills?: Prisma.UserCreateskillsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   profileLocation?: Prisma.LocationCreateNestedOneWithoutUsersInput
@@ -700,6 +737,7 @@ export type UserUncheckedCreateWithoutPostedBountiesInput = {
   passwordHash: string
   avatarId?: string
   xp?: number
+  skills?: Prisma.UserCreateskillsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   volunteerAttendances?: Prisma.BountyVolunteerUncheckedCreateNestedManyWithoutVolunteerInput
@@ -730,6 +768,7 @@ export type UserUpdateWithoutPostedBountiesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   avatarId?: Prisma.StringFieldUpdateOperationsInput | string
   xp?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.UserUpdateskillsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   profileLocation?: Prisma.LocationUpdateOneWithoutUsersNestedInput
@@ -746,6 +785,7 @@ export type UserUncheckedUpdateWithoutPostedBountiesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   avatarId?: Prisma.StringFieldUpdateOperationsInput | string
   xp?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.UserUpdateskillsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   volunteerAttendances?: Prisma.BountyVolunteerUncheckedUpdateManyWithoutVolunteerNestedInput
@@ -760,6 +800,7 @@ export type UserCreateWithoutVolunteerAttendancesInput = {
   passwordHash: string
   avatarId?: string
   xp?: number
+  skills?: Prisma.UserCreateskillsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   profileLocation?: Prisma.LocationCreateNestedOneWithoutUsersInput
@@ -776,6 +817,7 @@ export type UserUncheckedCreateWithoutVolunteerAttendancesInput = {
   passwordHash: string
   avatarId?: string
   xp?: number
+  skills?: Prisma.UserCreateskillsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
   postedBounties?: Prisma.BountyUncheckedCreateNestedManyWithoutPosterInput
@@ -806,6 +848,7 @@ export type UserUpdateWithoutVolunteerAttendancesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   avatarId?: Prisma.StringFieldUpdateOperationsInput | string
   xp?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.UserUpdateskillsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   profileLocation?: Prisma.LocationUpdateOneWithoutUsersNestedInput
@@ -822,6 +865,7 @@ export type UserUncheckedUpdateWithoutVolunteerAttendancesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   avatarId?: Prisma.StringFieldUpdateOperationsInput | string
   xp?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.UserUpdateskillsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   postedBounties?: Prisma.BountyUncheckedUpdateManyWithoutPosterNestedInput
@@ -836,6 +880,7 @@ export type UserCreateManyProfileLocationInput = {
   passwordHash: string
   avatarId?: string
   xp?: number
+  skills?: Prisma.UserCreateskillsInput | string[]
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -849,6 +894,7 @@ export type UserUpdateWithoutProfileLocationInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   avatarId?: Prisma.StringFieldUpdateOperationsInput | string
   xp?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.UserUpdateskillsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   postedBounties?: Prisma.BountyUpdateManyWithoutPosterNestedInput
@@ -864,6 +910,7 @@ export type UserUncheckedUpdateWithoutProfileLocationInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   avatarId?: Prisma.StringFieldUpdateOperationsInput | string
   xp?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.UserUpdateskillsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   postedBounties?: Prisma.BountyUncheckedUpdateManyWithoutPosterNestedInput
@@ -879,6 +926,7 @@ export type UserUncheckedUpdateManyWithoutProfileLocationInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   avatarId?: Prisma.StringFieldUpdateOperationsInput | string
   xp?: Prisma.IntFieldUpdateOperationsInput | number
+  skills?: Prisma.UserUpdateskillsInput | string[]
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -933,6 +981,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   passwordHash?: boolean
   avatarId?: boolean
   xp?: boolean
+  skills?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   profileLocation?: boolean | Prisma.User$profileLocationArgs<ExtArgs>
@@ -951,6 +1000,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   avatarId?: boolean
   xp?: boolean
+  skills?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   profileLocation?: boolean | Prisma.User$profileLocationArgs<ExtArgs>
@@ -966,6 +1016,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   avatarId?: boolean
   xp?: boolean
+  skills?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   profileLocation?: boolean | Prisma.User$profileLocationArgs<ExtArgs>
@@ -981,11 +1032,12 @@ export type UserSelectScalar = {
   passwordHash?: boolean
   avatarId?: boolean
   xp?: boolean
+  skills?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "displayName" | "location" | "locationId" | "description" | "passwordHash" | "avatarId" | "xp" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "displayName" | "location" | "locationId" | "description" | "passwordHash" | "avatarId" | "xp" | "skills" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   profileLocation?: boolean | Prisma.User$profileLocationArgs<ExtArgs>
   postedBounties?: boolean | Prisma.User$postedBountiesArgs<ExtArgs>
@@ -1016,6 +1068,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     passwordHash: string
     avatarId: string
     xp: number
+    skills: string[]
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1453,6 +1506,7 @@ export interface UserFieldRefs {
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly avatarId: Prisma.FieldRef<"User", 'String'>
   readonly xp: Prisma.FieldRef<"User", 'Int'>
+  readonly skills: Prisma.FieldRef<"User", 'String[]'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }

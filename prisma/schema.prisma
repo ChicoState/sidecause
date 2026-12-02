@@ -23,6 +23,7 @@ model User {
   passwordHash String
   avatarId     String   @default("sprout")
   xp           Int      @default(0)
+  skills       String[] @default([])
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
   postedBounties       Bounty[]          @relation("BountyPoster")

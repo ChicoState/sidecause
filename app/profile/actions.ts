@@ -7,8 +7,10 @@ import {
 } from '../../lib/auth/validation'
 import { formatLocationLabel } from '../../lib/geomelon'
 import { prisma } from '../../lib/prisma'
+import { PROFILE_SKILLS } from '../../lib/profile-skills'
 import type { DisplayNameFormState } from './form-state'
 import type { ProfileDetailsFormState } from './profile-details-form-state'
+import type { ProfileSkillsFormState } from './skills-form-state'
 
 export async function updateDisplayNameAction(
   _previousState: DisplayNameFormState,
@@ -115,6 +117,45 @@ export async function updateProfileDetailsAction(
           error.message.startsWith('Description'))
           ? error.message
           : 'We could not save your profile details. Please try again.',
+      success: '',
+      values,
+    }
+  }
+}
+
+export async function updateProfileSkillsAction(
+  _previousState: ProfileSkillsFormState,
+  formData: FormData,
+): Promise<ProfileSkillsFormState> {
+  const skills = [
+    ...new Set(
+      formData
+        .getAll('skills')
+        .filter((value): value is string => typeof value === 'string')
+        .filter((value) => PROFILE_SKILLS.some((skill) => skill.id === value)),
+    ),
+  ]
+  const values = { skills }
+
+  try {
+    const session = await auth()
+    if (!session?.user?.email) {
+      return {
+        error: 'Please sign in again before updating your skills.',
+        success: '',
+        values,
+      }
+    }
+
+    await prisma.user.update({
+      where: { email: session.user.email },
+      data: { skills },
+    })
+
+    return { error: '', success: 'Skills saved.', values }
+  } catch {
+    return {
+      error: 'We could not save your skills. Please try again.',
       success: '',
       values,
     }

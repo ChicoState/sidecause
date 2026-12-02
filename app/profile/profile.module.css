@@ -133,6 +133,38 @@
   margin-top: 2rem;
 }
 
+.profileSkills {
+  width: min(100%, 70rem);
+  margin: 1rem auto 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: #fffdf8;
+}
+
+.profileSkills h2 {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.profileSkills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profileSkills li {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--accent-soft);
+  font-size: 0.875rem;
+}
+
 .profilePosts > * {
   min-width: 0;
 }
@@ -368,6 +400,81 @@
   opacity: 0.65;
 }
 
+.skillsForm {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.skillsForm > label {
+  font-weight: 700;
+}
+
+.skillsForm > input[type='search'] {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: #fffdf8;
+  font: inherit;
+}
+
+.skillsForm > input[type='search']:focus-visible,
+.skillsForm button:focus-visible,
+.skillOption input:focus-visible {
+  outline: 3px solid #236e69;
+  outline-offset: 3px;
+}
+
+.skillOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 0.75rem;
+  max-height: 15rem;
+  overflow-y: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  background: var(--canvas);
+}
+
+.skillOption {
+  display: flex;
+  align-items: start;
+  gap: 0.45rem;
+  padding: 0.25rem;
+  color: var(--ink);
+  font-size: 0.875rem;
+}
+
+.skillOption input {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  accent-color: var(--accent);
+}
+
+.skillEmpty {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.skillsForm button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--accent);
+  color: var(--ink);
+  background: var(--accent-soft);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skillsForm button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .locationCombobox {
   position: relative;
 }
@@ -494,6 +601,10 @@
 
   .profilePosts h2 {
     font-size: 1.75rem;
+  }
+
+  .skillOptions {
+    grid-template-columns: 1fr;
   }
 
   .profileHeader {

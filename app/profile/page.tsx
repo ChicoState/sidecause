@@ -23,6 +23,7 @@ export default async function ProfilePage() {
       displayName: true,
       location: true,
       locationId: true,
+      skills: true,
     },
   })
   if (!user) {
@@ -43,6 +44,7 @@ export default async function ProfilePage() {
       description={user.description}
       level={getLevelForXp(user.xp)}
       xp={user.xp}
+      skills={user.skills}
     />
   )
 }
