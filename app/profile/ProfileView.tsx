@@ -6,6 +6,8 @@ import Image from 'next/image'
 import type { ProfileImageOption } from '../../lib/profile-images'
 import { getXpProgressPercent } from '../../lib/xp'
 
+import type { ProfilePosts } from './profile-post-data'
+import { ProfilePostSections } from './ProfilePostSections'
 import ProfileSettings from './ProfileSettings'
 import styles from './profile.module.css'
 
@@ -18,6 +20,7 @@ export default function ProfileView({
   locationId,
   name,
   memberSince,
+  posts,
   xp,
 }: {
   avatarId: string
@@ -28,6 +31,7 @@ export default function ProfileView({
   locationId: string | null | undefined
   name: string | null | undefined
   memberSince: Date | undefined
+  posts: ProfilePosts
   xp: number
 }) {
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -167,20 +171,7 @@ export default function ProfileView({
         saveState={saveState}
         selectedAvatar={selectedAvatar}
       />
-      <section aria-label="Profile posts" className={styles.profilePosts}>
-        <div className={styles.profilePostColumn}>
-          <h2>Quests Completed: [#]</h2>
-          <div>
-            <p>COMPLETED POSTS GO HERE</p>
-          </div>
-        </div>
-        <div className={styles.profilePostColumn}>
-          <h2>Quests Posted: [#]</h2>
-          <div>
-            <p>POSTED POSTS GO HERE</p>
-          </div>
-        </div>
-      </section>
+      <ProfilePostSections posts={posts} />
     </main>
   )
 }
