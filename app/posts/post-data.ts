@@ -33,7 +33,8 @@ const databaseSource: PostListingSource = {
     const bounties = await prisma.bounty.findMany({
       where: {
         status: 'OPEN',
-        deadline: { gt: new Date() },
+        scheduledAt: { gt: new Date() },
+        expectedEndAt: { not: null },
       },
       orderBy: { createdAt: 'desc' },
       select: {

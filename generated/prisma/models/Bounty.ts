@@ -29,6 +29,7 @@ export type AggregateBounty = {
 export type BountyAvgAggregateOutputType = {
   latitude: runtime.Decimal | null
   longitude: runtime.Decimal | null
+  xpReward: number | null
   maxVolunteers: number | null
   payPerVolunteer: runtime.Decimal | null
 }
@@ -36,6 +37,7 @@ export type BountyAvgAggregateOutputType = {
 export type BountySumAggregateOutputType = {
   latitude: runtime.Decimal | null
   longitude: runtime.Decimal | null
+  xpReward: number | null
   maxVolunteers: number | null
   payPerVolunteer: runtime.Decimal | null
 }
@@ -49,7 +51,8 @@ export type BountyMinAggregateOutputType = {
   latitude: runtime.Decimal | null
   longitude: runtime.Decimal | null
   scheduledAt: Date | null
-  deadline: Date | null
+  expectedEndAt: Date | null
+  xpReward: number | null
   maxVolunteers: number | null
   payPerVolunteer: runtime.Decimal | null
   difficulty: $Enums.BountyDifficulty | null
@@ -71,7 +74,8 @@ export type BountyMaxAggregateOutputType = {
   latitude: runtime.Decimal | null
   longitude: runtime.Decimal | null
   scheduledAt: Date | null
-  deadline: Date | null
+  expectedEndAt: Date | null
+  xpReward: number | null
   maxVolunteers: number | null
   payPerVolunteer: runtime.Decimal | null
   difficulty: $Enums.BountyDifficulty | null
@@ -93,7 +97,8 @@ export type BountyCountAggregateOutputType = {
   latitude: number
   longitude: number
   scheduledAt: number
-  deadline: number
+  expectedEndAt: number
+  xpReward: number
   maxVolunteers: number
   payPerVolunteer: number
   difficulty: number
@@ -111,6 +116,7 @@ export type BountyCountAggregateOutputType = {
 export type BountyAvgAggregateInputType = {
   latitude?: true
   longitude?: true
+  xpReward?: true
   maxVolunteers?: true
   payPerVolunteer?: true
 }
@@ -118,6 +124,7 @@ export type BountyAvgAggregateInputType = {
 export type BountySumAggregateInputType = {
   latitude?: true
   longitude?: true
+  xpReward?: true
   maxVolunteers?: true
   payPerVolunteer?: true
 }
@@ -131,7 +138,8 @@ export type BountyMinAggregateInputType = {
   latitude?: true
   longitude?: true
   scheduledAt?: true
-  deadline?: true
+  expectedEndAt?: true
+  xpReward?: true
   maxVolunteers?: true
   payPerVolunteer?: true
   difficulty?: true
@@ -153,7 +161,8 @@ export type BountyMaxAggregateInputType = {
   latitude?: true
   longitude?: true
   scheduledAt?: true
-  deadline?: true
+  expectedEndAt?: true
+  xpReward?: true
   maxVolunteers?: true
   payPerVolunteer?: true
   difficulty?: true
@@ -175,7 +184,8 @@ export type BountyCountAggregateInputType = {
   latitude?: true
   longitude?: true
   scheduledAt?: true
-  deadline?: true
+  expectedEndAt?: true
+  xpReward?: true
   maxVolunteers?: true
   payPerVolunteer?: true
   difficulty?: true
@@ -284,7 +294,8 @@ export type BountyGroupByOutputType = {
   latitude: runtime.Decimal | null
   longitude: runtime.Decimal | null
   scheduledAt: Date
-  deadline: Date
+  expectedEndAt: Date | null
+  xpReward: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal
   difficulty: $Enums.BountyDifficulty
@@ -329,7 +340,8 @@ export type BountyWhereInput = {
   latitude?: Prisma.DecimalNullableFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.DecimalNullableFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFilter<"Bounty"> | Date | string
-  deadline?: Prisma.DateTimeFilter<"Bounty"> | Date | string
+  expectedEndAt?: Prisma.DateTimeNullableFilter<"Bounty"> | Date | string | null
+  xpReward?: Prisma.IntNullableFilter<"Bounty"> | number | null
   maxVolunteers?: Prisma.IntFilter<"Bounty"> | number
   payPerVolunteer?: Prisma.DecimalFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFilter<"Bounty"> | $Enums.BountyDifficulty
@@ -355,7 +367,8 @@ export type BountyOrderByWithRelationInput = {
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
-  deadline?: Prisma.SortOrder
+  expectedEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  xpReward?: Prisma.SortOrderInput | Prisma.SortOrder
   maxVolunteers?: Prisma.SortOrder
   payPerVolunteer?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
@@ -384,7 +397,8 @@ export type BountyWhereUniqueInput = Prisma.AtLeast<{
   latitude?: Prisma.DecimalNullableFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.DecimalNullableFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFilter<"Bounty"> | Date | string
-  deadline?: Prisma.DateTimeFilter<"Bounty"> | Date | string
+  expectedEndAt?: Prisma.DateTimeNullableFilter<"Bounty"> | Date | string | null
+  xpReward?: Prisma.IntNullableFilter<"Bounty"> | number | null
   maxVolunteers?: Prisma.IntFilter<"Bounty"> | number
   payPerVolunteer?: Prisma.DecimalFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFilter<"Bounty"> | $Enums.BountyDifficulty
@@ -410,7 +424,8 @@ export type BountyOrderByWithAggregationInput = {
   latitude?: Prisma.SortOrderInput | Prisma.SortOrder
   longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
-  deadline?: Prisma.SortOrder
+  expectedEndAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  xpReward?: Prisma.SortOrderInput | Prisma.SortOrder
   maxVolunteers?: Prisma.SortOrder
   payPerVolunteer?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
@@ -440,7 +455,8 @@ export type BountyScalarWhereWithAggregatesInput = {
   latitude?: Prisma.DecimalNullableWithAggregatesFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.DecimalNullableWithAggregatesFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeWithAggregatesFilter<"Bounty"> | Date | string
-  deadline?: Prisma.DateTimeWithAggregatesFilter<"Bounty"> | Date | string
+  expectedEndAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Bounty"> | Date | string | null
+  xpReward?: Prisma.IntNullableWithAggregatesFilter<"Bounty"> | number | null
   maxVolunteers?: Prisma.IntWithAggregatesFilter<"Bounty"> | number
   payPerVolunteer?: Prisma.DecimalWithAggregatesFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyWithAggregatesFilter<"Bounty"> | $Enums.BountyDifficulty
@@ -462,7 +478,8 @@ export type BountyCreateInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -487,7 +504,8 @@ export type BountyUncheckedCreateInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -512,7 +530,8 @@ export type BountyUpdateInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -537,7 +556,8 @@ export type BountyUncheckedUpdateInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -562,7 +582,8 @@ export type BountyCreateManyInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -584,7 +605,8 @@ export type BountyUpdateManyMutationInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -605,7 +627,8 @@ export type BountyUncheckedUpdateManyInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -637,7 +660,8 @@ export type BountyCountOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
-  deadline?: Prisma.SortOrder
+  expectedEndAt?: Prisma.SortOrder
+  xpReward?: Prisma.SortOrder
   maxVolunteers?: Prisma.SortOrder
   payPerVolunteer?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
@@ -653,6 +677,7 @@ export type BountyCountOrderByAggregateInput = {
 export type BountyAvgOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  xpReward?: Prisma.SortOrder
   maxVolunteers?: Prisma.SortOrder
   payPerVolunteer?: Prisma.SortOrder
 }
@@ -666,7 +691,8 @@ export type BountyMaxOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
-  deadline?: Prisma.SortOrder
+  expectedEndAt?: Prisma.SortOrder
+  xpReward?: Prisma.SortOrder
   maxVolunteers?: Prisma.SortOrder
   payPerVolunteer?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
@@ -688,7 +714,8 @@ export type BountyMinOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
-  deadline?: Prisma.SortOrder
+  expectedEndAt?: Prisma.SortOrder
+  xpReward?: Prisma.SortOrder
   maxVolunteers?: Prisma.SortOrder
   payPerVolunteer?: Prisma.SortOrder
   difficulty?: Prisma.SortOrder
@@ -704,6 +731,7 @@ export type BountyMinOrderByAggregateInput = {
 export type BountySumOrderByAggregateInput = {
   latitude?: Prisma.SortOrder
   longitude?: Prisma.SortOrder
+  xpReward?: Prisma.SortOrder
   maxVolunteers?: Prisma.SortOrder
   payPerVolunteer?: Prisma.SortOrder
 }
@@ -763,6 +791,18 @@ export type NullableDecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type DecimalFieldUpdateOperationsInput = {
   set?: runtime.Decimal | runtime.DecimalJsLike | number | string
   increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
@@ -777,10 +817,6 @@ export type EnumBountyDifficultyFieldUpdateOperationsInput = {
 
 export type EnumBountyStatusFieldUpdateOperationsInput = {
   set?: $Enums.BountyStatus
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
 }
 
 export type BountyCreateNestedOneWithoutVolunteerAttendancesInput = {
@@ -834,7 +870,8 @@ export type BountyCreateWithoutPosterInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -858,7 +895,8 @@ export type BountyUncheckedCreateWithoutPosterInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -911,7 +949,8 @@ export type BountyScalarWhereInput = {
   latitude?: Prisma.DecimalNullableFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.DecimalNullableFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFilter<"Bounty"> | Date | string
-  deadline?: Prisma.DateTimeFilter<"Bounty"> | Date | string
+  expectedEndAt?: Prisma.DateTimeNullableFilter<"Bounty"> | Date | string | null
+  xpReward?: Prisma.IntNullableFilter<"Bounty"> | number | null
   maxVolunteers?: Prisma.IntFilter<"Bounty"> | number
   payPerVolunteer?: Prisma.DecimalFilter<"Bounty"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFilter<"Bounty"> | $Enums.BountyDifficulty
@@ -933,7 +972,8 @@ export type BountyCreateWithoutVolunteerAttendancesInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -957,7 +997,8 @@ export type BountyUncheckedCreateWithoutVolunteerAttendancesInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -997,7 +1038,8 @@ export type BountyUpdateWithoutVolunteerAttendancesInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -1021,7 +1063,8 @@ export type BountyUncheckedUpdateWithoutVolunteerAttendancesInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -1045,7 +1088,8 @@ export type BountyCreateWithoutSkillRequirementsInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -1069,7 +1113,8 @@ export type BountyUncheckedCreateWithoutSkillRequirementsInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -1109,7 +1154,8 @@ export type BountyUpdateWithoutSkillRequirementsInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -1133,7 +1179,8 @@ export type BountyUncheckedUpdateWithoutSkillRequirementsInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -1157,7 +1204,8 @@ export type BountyCreateWithoutEquipmentRequirementsInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -1181,7 +1229,8 @@ export type BountyUncheckedCreateWithoutEquipmentRequirementsInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -1221,7 +1270,8 @@ export type BountyUpdateWithoutEquipmentRequirementsInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -1245,7 +1295,8 @@ export type BountyUncheckedUpdateWithoutEquipmentRequirementsInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -1269,7 +1320,8 @@ export type BountyCreateManyPosterInput = {
   latitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt: Date | string
-  deadline: Date | string
+  expectedEndAt?: Date | string | null
+  xpReward?: number | null
   maxVolunteers: number
   payPerVolunteer: runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty: $Enums.BountyDifficulty
@@ -1290,7 +1342,8 @@ export type BountyUpdateWithoutPosterInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -1314,7 +1367,8 @@ export type BountyUncheckedUpdateWithoutPosterInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -1338,7 +1392,8 @@ export type BountyUncheckedUpdateManyWithoutPosterInput = {
   latitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   longitude?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  deadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  expectedEndAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  xpReward?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   maxVolunteers?: Prisma.IntFieldUpdateOperationsInput | number
   payPerVolunteer?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   difficulty?: Prisma.EnumBountyDifficultyFieldUpdateOperationsInput | $Enums.BountyDifficulty
@@ -1408,7 +1463,8 @@ export type BountySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   latitude?: boolean
   longitude?: boolean
   scheduledAt?: boolean
-  deadline?: boolean
+  expectedEndAt?: boolean
+  xpReward?: boolean
   maxVolunteers?: boolean
   payPerVolunteer?: boolean
   difficulty?: boolean
@@ -1435,7 +1491,8 @@ export type BountySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   latitude?: boolean
   longitude?: boolean
   scheduledAt?: boolean
-  deadline?: boolean
+  expectedEndAt?: boolean
+  xpReward?: boolean
   maxVolunteers?: boolean
   payPerVolunteer?: boolean
   difficulty?: boolean
@@ -1458,7 +1515,8 @@ export type BountySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   latitude?: boolean
   longitude?: boolean
   scheduledAt?: boolean
-  deadline?: boolean
+  expectedEndAt?: boolean
+  xpReward?: boolean
   maxVolunteers?: boolean
   payPerVolunteer?: boolean
   difficulty?: boolean
@@ -1481,7 +1539,8 @@ export type BountySelectScalar = {
   latitude?: boolean
   longitude?: boolean
   scheduledAt?: boolean
-  deadline?: boolean
+  expectedEndAt?: boolean
+  xpReward?: boolean
   maxVolunteers?: boolean
   payPerVolunteer?: boolean
   difficulty?: boolean
@@ -1494,7 +1553,7 @@ export type BountySelectScalar = {
   cancellationReason?: boolean
 }
 
-export type BountyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "locationLabel" | "imageUrl" | "latitude" | "longitude" | "scheduledAt" | "deadline" | "maxVolunteers" | "payPerVolunteer" | "difficulty" | "status" | "posterId" | "createdAt" | "updatedAt" | "finishedAt" | "verifiedAt" | "cancellationReason", ExtArgs["result"]["bounty"]>
+export type BountyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "locationLabel" | "imageUrl" | "latitude" | "longitude" | "scheduledAt" | "expectedEndAt" | "xpReward" | "maxVolunteers" | "payPerVolunteer" | "difficulty" | "status" | "posterId" | "createdAt" | "updatedAt" | "finishedAt" | "verifiedAt" | "cancellationReason", ExtArgs["result"]["bounty"]>
 export type BountyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   poster?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   volunteerAttendances?: boolean | Prisma.Bounty$volunteerAttendancesArgs<ExtArgs>
@@ -1526,7 +1585,8 @@ export type $BountyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     latitude: runtime.Decimal | null
     longitude: runtime.Decimal | null
     scheduledAt: Date
-    deadline: Date
+    expectedEndAt: Date | null
+    xpReward: number | null
     maxVolunteers: number
     payPerVolunteer: runtime.Decimal
     difficulty: $Enums.BountyDifficulty
@@ -1972,7 +2032,8 @@ export interface BountyFieldRefs {
   readonly latitude: Prisma.FieldRef<"Bounty", 'Decimal'>
   readonly longitude: Prisma.FieldRef<"Bounty", 'Decimal'>
   readonly scheduledAt: Prisma.FieldRef<"Bounty", 'DateTime'>
-  readonly deadline: Prisma.FieldRef<"Bounty", 'DateTime'>
+  readonly expectedEndAt: Prisma.FieldRef<"Bounty", 'DateTime'>
+  readonly xpReward: Prisma.FieldRef<"Bounty", 'Int'>
   readonly maxVolunteers: Prisma.FieldRef<"Bounty", 'Int'>
   readonly payPerVolunteer: Prisma.FieldRef<"Bounty", 'Decimal'>
   readonly difficulty: Prisma.FieldRef<"Bounty", 'BountyDifficulty'>

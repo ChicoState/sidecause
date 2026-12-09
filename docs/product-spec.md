@@ -18,7 +18,7 @@ finished.
 | ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Visitor          | Browse `OPEN` bounties.                                                                                                                            |
 | Signed-in member | All visitor actions plus create, join, and withdraw from bounties. A member with active attendance can view that bounty when `FULL` or `FINISHED`. |
-| Bounty poster    | All member actions plus finish, cancel, and optionally verify their bounties. A poster can view their own bounty when `FULL` or `FINISHED`.        |
+| Bounty poster    | All member actions plus cancel and optionally verify their bounties. A poster can view their own bounty when `FULL` or `FINISHED`.                 |
 
 Authentication uses an email address, password, and public display name. Email
 verification, password recovery, social sign-in, and moderation are out of
@@ -32,15 +32,13 @@ OPEN --join until full--> FULL
  ^                       |
  |-------withdraw--------|
 
-OPEN or FULL --poster finishes--> FINISHED
-
 OPEN or FULL --cancel--> CANCELLED
-OPEN or FULL --deadline passes--> EXPIRED
+OPEN or FULL --expected end time elapses--> FINISHED
 ```
 
-- A member may join an `OPEN` bounty immediately while its attendance count is
-  below `maxVolunteers`; the join changes it to `FULL` when the count reaches
-  that limit.
+- A member may join an `OPEN` bounty before its scheduled start time while its
+  attendance count is below `maxVolunteers`; the join changes it to `FULL`
+  when the count reaches that limit. Sign-ups close when the bounty starts.
 - A joined member may withdraw. Withdrawing from a `FULL` bounty returns it to
   `OPEN`.
 - A member may sign up for a bounty only once. After withdrawing, they cannot
@@ -56,18 +54,16 @@ OPEN or FULL --deadline passes--> EXPIRED
 - A successful sign-up creates a volunteer-attendance record linking the
   authenticated user and bounty. The relationship can be queried from either
   the bounty or user record.
-- Only the poster may finish a bounty. Finishing requires no note, photograph,
-  or attendee approval.
+- A bounty becomes `FINISHED` automatically when its expected end time elapses.
 - A poster may optionally verify a finished bounty. Verification is separate
-  from its status and never blocks finishing.
+  from its status and does not affect XP awards.
 - A poster may cancel an `OPEN` or `FULL` bounty, optionally supplying a
   cancellation reason.
 - Published bounties cannot otherwise be edited.
 - Public listings expose `OPEN` bounties. `FULL` and `FINISHED` detail pages
   are visible only to the poster and members with active attendance on that
-  bounty. `CANCELLED` and `EXPIRED` bounties are never visible.
-- Expiry is determined server-side from the deadline. An expired bounty cannot
-  be joined.
+  bounty. `CANCELLED` bounties are never visible. An `OPEN` or `FULL` bounty
+  cannot be joined after its scheduled start time.
 
 ## Bounty data
 
@@ -81,18 +77,39 @@ Each bounty has:
   image. Accept JPEG, PNG, or WebP files up to 5 MB.
 - Optional precise latitude and longitude, supplied together when the location
   is specific enough for a map point.
-- A required scheduled date and time, plus a required deadline for joining. A
-  bounty expires after its deadline; its scheduled time is task information,
-  not an automatic lifecycle transition.
+- A required scheduled start date and time and a required expected end date and
+  time later than the start. The duration in hours between these timestamps is
+  used to calculate task XP. Sign-ups close at the scheduled start time; the
+  expected end time automatically completes the bounty.
 - A required positive maximum volunteer count.
 - A non-negative monetary amount paid per volunteer, stored with two decimal
   places.
-- A required difficulty selected by the poster: `EASY`, `MEDIUM`, `NORMAL`,
-  `HARD`, or `EXTRA_HARD`.
-- Up to three named skill requirements and up to three named equipment
+- A difficulty derived from the bounty's calculated XP and shown read-only to
+  the poster: `EASY`, `MEDIUM`, `NORMAL`, `HARD`, or `EXTRA_HARD`.
+- Up to three skill requirements selected from the fixed catalog below and up
+  to three named equipment
   requirements, each marked `REQUIRED` or `RECOMMENDED`.
 - The poster, zero or more attending volunteers, status, creation time, finish
   time, optional verification time, and optional cancellation reason.
+
+The fixed skill catalog and XP multipliers are:
+
+| Skill                    | XP multiplier |
+| ------------------------ | ------------: |
+| Manual Labor             |          1.0× |
+| Cooking and Food Service |          1.2× |
+| Administrative Work      |          1.3× |
+| Caregiving               |          1.3× |
+| Construction             |          1.4× |
+| Mechanical Repair        |          1.5× |
+| Computer and IT          |          1.5× |
+| Plumbing                 |          1.8× |
+| Electrical               |          2.0× |
+
+The post form displays the fixed skill catalog and multipliers. If no skill is
+specified, the server applies Manual Labor as the XP skill automatically; the
+poster is not required to select it. When multiple skills are specified, all
+their multipliers are multiplied together.
 
 Volunteer sign-ups are stored in the relational `BountyVolunteer` table, with
 foreign keys to both `User` and `Bounty`. The composite key prevents duplicate
@@ -110,9 +127,24 @@ authentication/session data are never included in public responses.
 
 Members have a lifetime `xp` total stored on their account. Level is derived
 server-side from XP: level 1 starts at 0 XP, and each additional 100 XP adds
-one level. XP can only be awarded by server-side application services for
-authorized events; clients cannot choose a user or directly submit an XP
-award. The signed-in profile displays the member's current level and total XP.
+one level. For a bounty, calculate XP as `ceil(20 × T × S1 × S2 × …)`, where
+`T` is its duration in hours and each `S` is a selected skill's multiplier. If
+no skill is specified, use the Manual Labor multiplier. Difficulty is derived
+from the resulting whole XP amount:
+
+| Difficulty   | Calculated XP |
+| ------------ | ------------: |
+| `EASY`       |    25 or less |
+| `MEDIUM`     |         26–35 |
+| `NORMAL`     |         36–45 |
+| `HARD`       |         46–60 |
+| `EXTRA_HARD` |    61 or more |
+
+When the expected end time elapses, a server-side scheduled process marks the
+bounty `FINISHED` and awards its XP once to each volunteer still enrolled at
+that time. A canceled or deleted bounty receives no XP. Clients cannot choose
+a user or directly submit an XP award. The signed-in profile displays the
+member's current level and total XP.
 
 ## Application boundary and API contract
 
@@ -126,7 +158,7 @@ All API errors use this response shape:
 {
   "error": {
     "code": "VALIDATION_ERROR",
-    "message": "A deadline is required.",
+    "message": "An expected end time is required.",
     "details": {}
   }
 }
@@ -137,21 +169,22 @@ requests `403`; missing or non-public resources `404`; and lifecycle conflicts
 (such as simultaneous attempts to take the final place) `409`. Internal errors never reveal
 implementation details.
 
-| Operation                                | Contract                                                                                                                                                                                                                                                                                                                                              |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/bounties`                      | Public, paginated list of `OPEN` bounties. Supports `page`, `pageSize`, and location filtering defined during implementation. Returns `{ data, pagination }`.                                                                                                                                                                                         |
-| `POST /api/bounties`                     | Authenticated multipart creation. Accepts title, description, location, optional coordinates, schedule and deadline, maximum capacity, per-volunteer pay, difficulty, up to three skill and three equipment requirements, and an optional image file. Poster identity and contact email come from the session. Returns the created bounty with `201`. |
-| `GET /api/bounties/:id`                  | Public for `OPEN`; for `FULL` or `FINISHED`, poster and active attendees only. Hidden or unauthorized resources return `404`. Public responses never contain poster contact information.                                                                                                                                                              |
-| `GET /api/bounties/:id/poster-contact`   | Poster or authenticated active attendee only. Returns the poster's permitted contact information.                                                                                                                                                                                                                                                     |
-| `POST /api/bounties/:id/volunteers`      | Authenticated. Atomically joins an open, unexpired bounty when capacity remains.                                                                                                                                                                                                                                                                      |
-| `DELETE /api/bounties/:id/volunteers/me` | Joined volunteer only. Withdraws and returns a full bounty to `OPEN`.                                                                                                                                                                                                                                                                                 |
-| `POST /api/bounties/:id/completion`      | Poster only. Marks the bounty `FINISHED`.                                                                                                                                                                                                                                                                                                             |
-| `POST /api/bounties/:id/verification`    | Poster only. Marks a finished bounty verified.                                                                                                                                                                                                                                                                                                        |
-| `POST /api/bounties/:id/cancellation`    | Poster only. Cancels an open or full bounty; body may include `reason`.                                                                                                                                                                                                                                                                               |
+| Operation                                | Contract                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GET /api/bounties`                      | Public, paginated list of `OPEN` bounties. Supports `page`, `pageSize`, and location filtering defined during implementation. Returns `{ data, pagination }`.                                                                                                                                                                                                                                                           |
+| `POST /api/bounties`                     | Authenticated multipart creation. Accepts title, description, location, optional coordinates, scheduled start and expected end times, maximum capacity, per-volunteer pay, up to three fixed-catalog skills and three equipment requirements, and an optional image file. Difficulty and XP are calculated server-side. Poster identity and contact email come from the session. Returns the created bounty with `201`. |
+| `GET /api/bounties/:id`                  | Public for `OPEN`; for `FULL` or `FINISHED`, poster and active attendees only. Hidden or unauthorized resources return `404`. Public responses never contain poster contact information.                                                                                                                                                                                                                                |
+| `GET /api/bounties/:id/poster-contact`   | Poster or authenticated active attendee only. Returns the poster's permitted contact information.                                                                                                                                                                                                                                                                                                                       |
+| `POST /api/bounties/:id/volunteers`      | Authenticated. Atomically joins an open bounty before its start time when capacity remains.                                                                                                                                                                                                                                                                                                                             |
+| `DELETE /api/bounties/:id/volunteers/me` | Joined volunteer only. Withdraws and returns a full bounty to `OPEN`.                                                                                                                                                                                                                                                                                                                                                   |
+| `POST /api/bounties/:id/verification`    | Poster only. Marks a finished bounty verified.                                                                                                                                                                                                                                                                                                                                                                          |
+| `POST /api/bounties/:id/cancellation`    | Poster only. Cancels an open or full bounty; body may include `reason`.                                                                                                                                                                                                                                                                                                                                                 |
 
 Inputs are validated at route-handler boundaries. Internal services receive
 trusted, typed inputs. State-changing operations must be transactional so
-concurrent joins cannot exceed `maxVolunteers`.
+concurrent joins cannot exceed `maxVolunteers` or duplicate XP awards. The
+scheduled completion process must be safe to retry and award each volunteer at
+most once per bounty.
 
 ## Commands
 
@@ -183,10 +216,11 @@ docs/                Product specification, decisions, and implementation plans
 - Always: validate external input at API boundaries, enforce authorization on
   the server, run relevant tests, and keep user data account-scoped.
 - Ask first: add dependencies, create or modify Prisma migrations, change
-  authentication providers, alter API contracts, or enable payments, XP,
-  uploads, moderation, email verification, or recovery.
-- Never: expose private user data, trust client-supplied ownership or status,
-  commit credentials, or make cancelled/expired bounties public.
+  authentication providers, alter API contracts, or enable payments, uploads,
+  moderation, email verification, or recovery.
+- Never: expose private user data, trust client-supplied ownership, status,
+  difficulty, XP, or completion, commit credentials, or make cancelled
+  bounties public.
 
 ## Success criteria
 
@@ -196,13 +230,15 @@ docs/                Product specification, decisions, and implementation plans
   while capacity remains.
 - A joined volunteer can withdraw; concurrent joins never exceed a bounty's
   maximum volunteer count.
-- A poster can finish or cancel their own open or full bounty and optionally
-  verify a finished one.
+- A bounty completes automatically at its expected end time; the poster may
+  cancel an open or full bounty and optionally verify a finished one.
+- Bounty XP and difficulty are calculated from duration and fixed skill
+  multipliers, and eligible volunteers receive XP once at completion.
 - All invalid or unauthorized requests follow the documented error contract.
 
 ## Explicitly deferred
 
-- Payments and experience-point rewards.
+- Payments.
 - Bounty editing, proof uploads, comments, reporting, and moderation.
 - Email verification, password recovery, social sign-in, and organization
   accounts.

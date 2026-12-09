@@ -147,6 +147,64 @@
   font-weight: 700;
 }
 
+.skillTableWrap {
+  max-width: 100%;
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  background: #fffefa;
+}
+
+.skillTable {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.skillTable th,
+.skillTable td {
+  padding: 0.5rem 0.625rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.skillTable thead th {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.skillTable tbody th {
+  font-weight: 600;
+}
+
+.skillTable select {
+  width: 100%;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  background: #fffefa;
+  font: inherit;
+}
+
+.skillTable input[type='checkbox'] {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: #236e69;
+}
+
+.skillLevelLabel {
+  display: block;
+  min-width: 8rem;
+}
+
+.skillTable select:disabled {
+  color: var(--muted);
+  background: #f0efe8;
+}
+
 .requirementRow {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -2,8 +2,8 @@
 
 The Posts page reads through a server-side `PostListingSource` in
 [`app/posts/post-data.ts`](../app/posts/post-data.ts). Its default source queries
-the Prisma `Bounty` table and returns open bounties whose signup deadline has
-not passed and whose capacity is not full. The page remains independent of
+the Prisma `Bounty` table and returns open bounties whose scheduled start is in
+the future and whose capacity is not full. The page remains independent of
 Prisma and receives only card-safe fields.
 
 ## Listing fields
