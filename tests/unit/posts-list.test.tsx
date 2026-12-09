@@ -33,6 +33,7 @@ describe('PostsList', () => {
             difficulty: 'HARD',
           },
         ]}
+        sortOrder="newest"
       />,
     )
 
@@ -50,7 +51,7 @@ describe('PostsList', () => {
   })
 
   it('shows the empty state when no posts are available', () => {
-    render(<PostsList posts={[]} />)
+    render(<PostsList posts={[]} sortOrder="newest" />)
 
     expect(screen.getByText('No tasks are available right now.')).toBeTruthy()
   })
