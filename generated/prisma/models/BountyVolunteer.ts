@@ -112,55 +112,55 @@ export type BountyVolunteerAggregateArgs<ExtArgs extends runtime.Types.Extension
   where?: Prisma.BountyVolunteerWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   *
+   * 
    * Determine the order of BountyVolunteers to fetch.
    */
   orderBy?: Prisma.BountyVolunteerOrderByWithRelationInput | Prisma.BountyVolunteerOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   *
+   * 
    * Sets the start position
    */
   cursor?: Prisma.BountyVolunteerWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   *
+   * 
    * Take `±n` BountyVolunteers from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   *
+   * 
    * Skip the first `n` BountyVolunteers.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   *
+   * 
    * Count returned BountyVolunteers
   **/
   _count?: true | BountyVolunteerCountAggregateInputType
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   *
+   * 
    * Select which fields to average
   **/
   _avg?: BountyVolunteerAvgAggregateInputType
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   *
+   * 
    * Select which fields to sum
   **/
   _sum?: BountyVolunteerSumAggregateInputType
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   *
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: BountyVolunteerMinAggregateInputType
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   *
+   * 
    * Select which fields to find the maximum value
   **/
   _max?: BountyVolunteerMaxAggregateInputType
@@ -829,13 +829,13 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    * @example
    * // Get all BountyVolunteers
    * const bountyVolunteers = await prisma.bountyVolunteer.findMany()
-   *
+   * 
    * // Get first 10 BountyVolunteers
    * const bountyVolunteers = await prisma.bountyVolunteer.findMany({ take: 10 })
-   *
+   * 
    * // Only select the `bountyId`
    * const bountyVolunteerWithBountyIdOnly = await prisma.bountyVolunteer.findMany({ select: { bountyId: true } })
-   *
+   * 
    */
   findMany<T extends BountyVolunteerFindManyArgs>(args?: Prisma.SelectSubset<T, BountyVolunteerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
 
@@ -849,7 +849,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... data to create a BountyVolunteer
    *   }
    * })
-   *
+   * 
    */
   create<T extends BountyVolunteerCreateArgs>(args: Prisma.SelectSubset<T, BountyVolunteerCreateArgs<ExtArgs>>): Prisma.Prisma__BountyVolunteerClient<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -877,7 +877,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   ]
    * })
-   *
+   * 
    * // Create many BountyVolunteers and only return the `bountyId`
    * const bountyVolunteerWithBountyIdOnly = await prisma.bountyVolunteer.createManyAndReturn({
    *   select: { bountyId: true },
@@ -887,7 +887,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    * })
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   *
+   * 
    */
   createManyAndReturn<T extends BountyVolunteerCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, BountyVolunteerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
 
@@ -901,7 +901,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... filter to delete one BountyVolunteer
    *   }
    * })
-   *
+   * 
    */
   delete<T extends BountyVolunteerDeleteArgs>(args: Prisma.SelectSubset<T, BountyVolunteerDeleteArgs<ExtArgs>>): Prisma.Prisma__BountyVolunteerClient<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -918,7 +918,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   }
    * })
-   *
+   * 
    */
   update<T extends BountyVolunteerUpdateArgs>(args: Prisma.SelectSubset<T, BountyVolunteerUpdateArgs<ExtArgs>>): Prisma.Prisma__BountyVolunteerClient<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
 
@@ -932,7 +932,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide filter here
    *   }
    * })
-   *
+   * 
    */
   deleteMany<T extends BountyVolunteerDeleteManyArgs>(args?: Prisma.SelectSubset<T, BountyVolunteerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
@@ -951,7 +951,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   }
    * })
-   *
+   * 
    */
   updateMany<T extends BountyVolunteerUpdateManyArgs>(args: Prisma.SelectSubset<T, BountyVolunteerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
@@ -968,7 +968,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     // ... provide data here
    *   ]
    * })
-   *
+   * 
    * // Update zero or more BountyVolunteers and only return the `bountyId`
    * const bountyVolunteerWithBountyIdOnly = await prisma.bountyVolunteer.updateManyAndReturn({
    *   select: { bountyId: true },
@@ -981,7 +981,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    * })
    * Note, that providing `undefined` is treated as the value not being there.
    * Read more here: https://pris.ly/d/null-undefined
-   *
+   * 
    */
   updateManyAndReturn<T extends BountyVolunteerUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, BountyVolunteerUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BountyVolunteerPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
@@ -1070,7 +1070,7 @@ export interface BountyVolunteerDelegate<ExtArgs extends runtime.Types.Extension
    *     _all: true
    *   },
    * })
-   *
+   * 
   **/
   groupBy<
     T extends BountyVolunteerGroupByArgs,
@@ -1252,31 +1252,31 @@ export type BountyVolunteerFindFirstArgs<ExtArgs extends runtime.Types.Extension
   where?: Prisma.BountyVolunteerWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   *
+   * 
    * Determine the order of BountyVolunteers to fetch.
    */
   orderBy?: Prisma.BountyVolunteerOrderByWithRelationInput | Prisma.BountyVolunteerOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   *
+   * 
    * Sets the position for searching for BountyVolunteers.
    */
   cursor?: Prisma.BountyVolunteerWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   *
+   * 
    * Take `±n` BountyVolunteers from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   *
+   * 
    * Skip the first `n` BountyVolunteers.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   *
+   * 
    * Filter by unique combinations of BountyVolunteers.
    */
   distinct?: Prisma.BountyVolunteerScalarFieldEnum | Prisma.BountyVolunteerScalarFieldEnum[]
@@ -1304,31 +1304,31 @@ export type BountyVolunteerFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.BountyVolunteerWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   *
+   * 
    * Determine the order of BountyVolunteers to fetch.
    */
   orderBy?: Prisma.BountyVolunteerOrderByWithRelationInput | Prisma.BountyVolunteerOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   *
+   * 
    * Sets the position for searching for BountyVolunteers.
    */
   cursor?: Prisma.BountyVolunteerWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   *
+   * 
    * Take `±n` BountyVolunteers from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   *
+   * 
    * Skip the first `n` BountyVolunteers.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   *
+   * 
    * Filter by unique combinations of BountyVolunteers.
    */
   distinct?: Prisma.BountyVolunteerScalarFieldEnum | Prisma.BountyVolunteerScalarFieldEnum[]
@@ -1356,31 +1356,31 @@ export type BountyVolunteerFindManyArgs<ExtArgs extends runtime.Types.Extensions
   where?: Prisma.BountyVolunteerWhereInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
-   *
+   * 
    * Determine the order of BountyVolunteers to fetch.
    */
   orderBy?: Prisma.BountyVolunteerOrderByWithRelationInput | Prisma.BountyVolunteerOrderByWithRelationInput[]
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
-   *
+   * 
    * Sets the position for listing BountyVolunteers.
    */
   cursor?: Prisma.BountyVolunteerWhereUniqueInput
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   *
+   * 
    * Take `±n` BountyVolunteers from the position of the cursor.
    */
   take?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
-   *
+   * 
    * Skip the first `n` BountyVolunteers.
    */
   skip?: number
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
-   *
+   * 
    * Filter by unique combinations of BountyVolunteers.
    */
   distinct?: Prisma.BountyVolunteerScalarFieldEnum | Prisma.BountyVolunteerScalarFieldEnum[]

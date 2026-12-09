@@ -21,7 +21,7 @@ describe('FilterPopover', () => {
 
     expect(screen.getByRole('dialog', { name: 'Filter posts' })).toBeTruthy()
     expect(screen.getByLabelText('Location')).toBeTruthy()
-    expect(screen.getByLabelText('Search posts')).toBeTruthy()
+    expect(screen.queryByRole('searchbox')).toBeNull()
     expect(screen.getByLabelText('Availability')).toBeTruthy()
     expect(screen.getByLabelText('Sort posts by')).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Apply filters' })).toBeTruthy()
@@ -62,19 +62,16 @@ describe('FilterPopover', () => {
     })
   })
 
-  it('passes the search query to the filters', () => {
+  it('preserves the current search query when applying filters', () => {
     const onApplyFilters = vi.fn()
     render(
       <FilterPopover
-        filters={defaultPostFilters}
+        filters={{ ...defaultPostFilters, search: 'Park' }}
         onApplyFilters={onApplyFilters}
       />,
     )
 
     fireEvent.click(screen.getByRole('button', { name: 'Filters' }))
-    fireEvent.change(screen.getByLabelText('Search posts'), {
-      target: { value: '  Park  ' },
-    })
     fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
 
     expect(onApplyFilters).toHaveBeenCalledWith({

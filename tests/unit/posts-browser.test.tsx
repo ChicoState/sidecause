@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { PostsBrowser } from '../../app/posts/PostsBrowser'
@@ -8,7 +14,7 @@ import { PostsBrowser } from '../../app/posts/PostsBrowser'
 afterEach(cleanup)
 
 describe('PostsBrowser', () => {
-  it('reorders visible posts when oldest is applied', () => {
+  it('shows creation dates with the post sort options', () => {
     render(
       <PostsBrowser
         posts={[
@@ -38,6 +44,11 @@ describe('PostsBrowser', () => {
       />,
     )
 
+    const newerDate = screen.getByText('Created: 01/02/2026')
+    expect(newerDate.nextElementSibling).toBe(
+      screen.getByRole('link', { name: 'More details about Newer task' }),
+    )
+
     fireEvent.click(screen.getByRole('button', { name: 'Filters' }))
     fireEvent.change(screen.getByLabelText('Sort posts by'), {
       target: { value: 'oldest' },
@@ -49,6 +60,8 @@ describe('PostsBrowser', () => {
       'Older task',
       'Newer task',
     ])
+    expect(screen.getByText('Created: 01/01/2026')).toBeTruthy()
+    expect(screen.getByText('Created: 01/02/2026')).toBeTruthy()
   })
 
   it('reorders visible posts by latest event when selected', () => {
@@ -92,6 +105,89 @@ describe('PostsBrowser', () => {
       'Late event',
       'Early event',
     ])
+    expect(screen.getByText('Happens: 02/01/2026')).toBeTruthy()
+    expect(screen.getByText('Happens: 02/03/2026')).toBeTruthy()
+    expect(screen.queryByText(/^Created:/)).toBeNull()
+  })
+
+  it('removes only the selected difficulty filter', () => {
+    const post = {
+      location: 'Chico',
+      imageUrl: null,
+      createdAt: '2026-01-02T00:00:00.000Z',
+      scheduledAt: '2026-02-02T10:00:00.000Z',
+      maximumVolunteers: 5,
+      currentVolunteers: 2,
+    }
+    render(
+      <PostsBrowser
+        posts={[
+          { ...post, id: 'easy', title: 'Easy task', difficulty: 'EASY' },
+          { ...post, id: 'normal', title: 'Normal task', difficulty: 'NORMAL' },
+        ]}
+      />,
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Filters' }))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Easy' }))
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Normal' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
+
+    fireEvent.click(screen.getByRole('button', { name: 'Difficulty: Easy' }))
+
+    expect(
+      screen.queryByRole('button', { name: 'Difficulty: Easy' }),
+    ).toBeNull()
+    expect(
+      screen.getByRole('button', { name: 'Difficulty: Normal' }),
+    ).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: 'Easy task' })).toBeNull()
+    expect(screen.getByRole('heading', { name: 'Normal task' })).toBeTruthy()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Difficulty: Normal' }))
+
+    expect(screen.getByRole('heading', { name: 'Easy task' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Normal task' })).toBeTruthy()
+  })
+
+  it('clears applied filters and draft fields without closing the pop-up', () => {
+    render(<PostsBrowser posts={[]} />)
+
+    const filtersButton = screen.getByRole('button', { name: 'Filters' })
+    const search = screen.getByRole('searchbox', { name: 'Search posts' })
+    fireEvent.change(search, {
+      target: { value: 'cleanup' },
+    })
+    fireEvent.click(filtersButton)
+    fireEvent.change(screen.getByLabelText('Location'), {
+      target: { value: 'Chico' },
+    })
+    fireEvent.change(screen.getByLabelText('Availability'), {
+      target: { value: '2' },
+    })
+    fireEvent.change(screen.getByLabelText('Sort posts by'), {
+      target: { value: 'oldest' },
+    })
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Easy' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
+
+    fireEvent.click(filtersButton)
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Normal' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Clear all' }))
+
+    const dialog = screen.getByRole('dialog') as HTMLFormElement
+    expect(Object.fromEntries(new FormData(dialog))).toEqual({
+      location: '',
+      availability: '',
+      sortOrder: 'newest',
+    })
+    expect(search).toHaveProperty('value', '')
+    expect(screen.queryByRole('button', { name: 'Clear filters' })).toBeNull()
+
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Normal' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Clear all' }))
+
+    expect(new FormData(dialog).getAll('difficulty')).toEqual([])
   })
 
   it('shows active filters and clears them together', () => {
@@ -114,15 +210,21 @@ describe('PostsBrowser', () => {
       />,
     )
 
+    const search = screen.getByRole('searchbox', { name: 'Search posts' })
+    fireEvent.change(search, { target: { value: 'unmatched' } })
+    expect(screen.queryByRole('heading', { name: 'Park cleanup' })).toBeNull()
+    fireEvent.change(search, { target: { value: 'neighbors' } })
+    expect(screen.getByRole('heading', { name: 'Park cleanup' })).toBeTruthy()
+
     fireEvent.click(screen.getByRole('button', { name: 'Filters' }))
+    expect(
+      within(screen.getByRole('dialog')).queryByRole('searchbox'),
+    ).toBeNull()
     fireEvent.change(screen.getByLabelText('Location'), {
       target: { value: 'park' },
     })
     fireEvent.change(screen.getByLabelText('Availability'), {
       target: { value: '4' },
-    })
-    fireEvent.change(screen.getByLabelText('Search posts'), {
-      target: { value: 'park' },
     })
     fireEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
 
@@ -130,7 +232,9 @@ describe('PostsBrowser', () => {
     expect(
       screen.getByRole('button', { name: 'At least 4 spots' }),
     ).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Search: park' })).toBeTruthy()
+    expect(
+      screen.getByRole('button', { name: 'Search: neighbors' }),
+    ).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Clear filters' })).toBeTruthy()
 
     fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
@@ -139,7 +243,10 @@ describe('PostsBrowser', () => {
     expect(
       screen.queryByRole('button', { name: 'At least 4 spots' }),
     ).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Search: park' })).toBeNull()
+    expect(
+      screen.queryByRole('button', { name: 'Search: neighbors' }),
+    ).toBeNull()
+    expect(search).toHaveProperty('value', '')
     expect(screen.getByRole('heading', { name: 'Park cleanup' })).toBeTruthy()
   })
 })

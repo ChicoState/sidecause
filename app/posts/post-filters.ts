@@ -50,15 +50,18 @@ export function filterPosts(
   })
 }
 
+export function getPostSortDateField(order: PostSortOrder) {
+  return order === 'earliest-event' || order === 'latest-event'
+    ? 'scheduledAt'
+    : 'createdAt'
+}
+
 export function sortPosts(
   posts: PostCardData[],
   order: PostSortOrder,
 ): PostCardData[] {
+  const field = getPostSortDateField(order)
   return [...posts].sort((a, b) => {
-    const field =
-      order === 'earliest-event' || order === 'latest-event'
-        ? 'scheduledAt'
-        : 'createdAt'
     const difference = Date.parse(a[field]) - Date.parse(b[field])
     return order === 'newest' || order === 'latest-event'
       ? -difference

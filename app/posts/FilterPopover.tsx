@@ -16,8 +16,8 @@ type FilterPopoverProps = {
 
 export function FilterPopover({ filters, onApplyFilters }: FilterPopoverProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [fieldResetVersion, setFieldResetVersion] = useState(0)
   const closeButtonRef = useRef<HTMLButtonElement>(null)
-  const formRef = useRef<HTMLFormElement>(null)
 
   useEffect(() => {
     if (!isOpen) return
@@ -33,7 +33,7 @@ export function FilterPopover({ filters, onApplyFilters }: FilterPopoverProps) {
   }, [isOpen])
 
   return (
-    <div className={styles.filterControl}>
+    <div>
       <button
         aria-expanded={isOpen}
         aria-haspopup="dialog"
@@ -74,7 +74,7 @@ export function FilterPopover({ filters, onApplyFilters }: FilterPopoverProps) {
                 ),
               )
             onApplyFilters({
-              search: String(formData.get('search') ?? '').trim(),
+              ...filters,
               location: String(formData.get('location') ?? ''),
               availability: nextAvailability,
               difficulty,
@@ -82,7 +82,6 @@ export function FilterPopover({ filters, onApplyFilters }: FilterPopoverProps) {
             })
             setIsOpen(false)
           }}
-          ref={formRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="filter-title"
@@ -103,17 +102,7 @@ export function FilterPopover({ filters, onApplyFilters }: FilterPopoverProps) {
             </button>
           </div>
 
-          <div className={styles.filterFields}>
-            <div className={styles.filterField}>
-              <label htmlFor="filter-search">Search posts</label>
-              <input
-                defaultValue={filters.search}
-                id="filter-search"
-                name="search"
-                placeholder="Search titles or descriptions"
-                type="search"
-              />
-            </div>
+          <div className={styles.filterFields} key={fieldResetVersion}>
             <div className={styles.filterField}>
               <label htmlFor="filter-location">Location</label>
               <input
@@ -145,8 +134,8 @@ export function FilterPopover({ filters, onApplyFilters }: FilterPopoverProps) {
                 id="filter-sort"
                 name="sortOrder"
               >
-                <option value="newest">Most recent</option>
-                <option value="oldest">Oldest</option>
+                <option value="newest">Latest post</option>
+                <option value="oldest">Oldest post</option>
                 <option value="earliest-event">Earliest event</option>
                 <option value="latest-event">Latest event</option>
               </select>
@@ -206,9 +195,8 @@ export function FilterPopover({ filters, onApplyFilters }: FilterPopoverProps) {
             <button
               className={styles.clearButton}
               onClick={() => {
-                formRef.current?.reset()
                 onApplyFilters(defaultPostFilters)
-                setIsOpen(false)
+                setFieldResetVersion((version) => version + 1)
               }}
               type="button"
             >

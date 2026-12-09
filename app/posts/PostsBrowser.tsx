@@ -13,8 +13,12 @@ import {
 import { PostsList } from './PostsList'
 import styles from './posts.module.css'
 
-type ActiveFilterKey =
-  'search' | 'location' | 'availability' | 'difficulty' | 'sortOrder'
+type ActiveFilterKey = 'search' | 'location' | 'availability' | 'sortOrder'
+
+type ActiveFilter = { label: string } & (
+  | { key: ActiveFilterKey }
+  | { key: 'difficulty'; difficulty: PostCardData['difficulty'] }
+)
 
 type PostsBrowserProps = {
   posts: PostCardData[]
@@ -23,7 +27,7 @@ type PostsBrowserProps = {
 export function PostsBrowser({ posts }: PostsBrowserProps) {
   const [filters, setFilters] = useState(defaultPostFilters)
   const visiblePosts = sortPosts(filterPosts(posts, filters), filters.sortOrder)
-  const activeFilters: Array<{ key: ActiveFilterKey; label: string }> = []
+  const activeFilters: ActiveFilter[] = []
 
   if (filters.search.trim()) {
     activeFilters.push({
@@ -46,6 +50,7 @@ export function PostsBrowser({ posts }: PostsBrowserProps) {
   for (const difficulty of filters.difficulty) {
     activeFilters.push({
       key: 'difficulty',
+      difficulty,
       label: `Difficulty: ${formatDifficulty(difficulty)}`,
     })
   }
@@ -56,12 +61,20 @@ export function PostsBrowser({ posts }: PostsBrowserProps) {
     })
   }
 
-  function removeFilter(key: ActiveFilterKey) {
+  function removeFilter(filter: ActiveFilter) {
     setFilters((current) => {
-      if (key === 'search') return { ...current, search: '' }
-      if (key === 'difficulty') return { ...current, difficulty: [] }
-      if (key === 'location') return { ...current, location: '' }
-      if (key === 'availability') return { ...current, availability: null }
+      if (filter.key === 'search') return { ...current, search: '' }
+      if (filter.key === 'difficulty') {
+        return {
+          ...current,
+          difficulty: current.difficulty.filter(
+            (difficulty) => difficulty !== filter.difficulty,
+          ),
+        }
+      }
+      if (filter.key === 'location') return { ...current, location: '' }
+      if (filter.key === 'availability')
+        return { ...current, availability: null }
       return { ...current, sortOrder: defaultPostFilters.sortOrder }
     })
   }
@@ -69,10 +82,21 @@ export function PostsBrowser({ posts }: PostsBrowserProps) {
   return (
     <>
       <div className={styles.controls} aria-label="Post browsing controls">
+        <div className={styles.searchControl}>
+          <input
+            aria-label="Search posts"
+            className={styles.searchInput}
+            onChange={(event) => {
+              const search = event.currentTarget.value
+              setFilters((current) => ({ ...current, search }))
+            }}
+            placeholder="Search posts"
+            type="search"
+            value={filters.search}
+          />
+          <span aria-hidden="true" className={styles.searchIcon} />
+        </div>
         <FilterPopover filters={filters} onApplyFilters={setFilters} />
-        <button disabled type="button">
-          Chico, CA
-        </button>
       </div>
       {activeFilters.length > 0 && (
         <div className={styles.activeFilters} aria-label="Active filters">
@@ -81,7 +105,7 @@ export function PostsBrowser({ posts }: PostsBrowserProps) {
               aria-label={filter.label}
               className={styles.filterChip}
               key={`${filter.key}-${filter.label}`}
-              onClick={() => removeFilter(filter.key)}
+              onClick={() => removeFilter(filter)}
               type="button"
             >
               {filter.label} ×
@@ -97,7 +121,7 @@ export function PostsBrowser({ posts }: PostsBrowserProps) {
         </div>
       )}
       <div className={styles.listViewport}>
-        <PostsList posts={visiblePosts} />
+        <PostsList posts={visiblePosts} sortOrder={filters.sortOrder} />
       </div>
     </>
   )

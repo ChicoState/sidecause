@@ -18,13 +18,9 @@
 .controls {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 3fr) minmax(min-content, 1fr);
   gap: 0.75rem;
   margin: 1.25rem 0;
-}
-
-.filterControl {
-  position: relative;
 }
 
 .filterButton,
@@ -36,6 +32,9 @@
 }
 
 .filterButton {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
   width: 100%;
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
@@ -44,6 +43,15 @@
   border-radius: 0;
   background: var(--canvas);
   text-align: left;
+}
+
+.filterButton::before {
+  flex: 0 0 auto;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--muted);
+  clip-path: polygon(0 5%, 100% 5%, 62% 51%, 62% 79%, 38% 96%, 38% 51%);
+  content: '';
 }
 
 .filterButton:hover,
@@ -55,8 +63,8 @@
   position: absolute;
   z-index: 2;
   top: calc(100% + 0.5rem);
-  left: 0;
-  width: min(32rem, calc(200% + 0.75rem));
+  right: 0;
+  width: min(32rem, 100%);
   padding: 1rem;
   border: 1px solid var(--ink);
   background: #fffdf8;
@@ -179,6 +187,7 @@
 }
 
 .filterButton:focus-visible,
+.searchInput:focus-visible,
 .filterClose:focus-visible,
 .filterField input:focus-visible,
 .filterField select:focus-visible,
@@ -189,23 +198,52 @@
   outline-offset: 3px;
 }
 
-.controls button {
+.controls button,
+.searchInput {
   font: inherit;
   color: var(--ink);
   border: 1px solid var(--ink);
   border-radius: 0;
   background: var(--canvas);
-}
-
-.controls button {
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   text-align: left;
 }
 
-.controls button:disabled {
-  cursor: not-allowed;
-  opacity: 1;
+.searchControl {
+  position: relative;
+  display: grid;
+}
+
+.searchInput {
+  width: 100%;
+  min-width: 0;
+  padding-inline-start: 2.125rem;
+}
+
+.searchIcon {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0.75rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--muted);
+  transform: translateY(-60%);
+  pointer-events: none;
+}
+
+.searchIcon::after {
+  position: absolute;
+  top: 90%;
+  left: 90%;
+  width: 0.375rem;
+  border-top: 1.5px solid currentColor;
+  border-radius: 1px;
+  transform: rotate(45deg);
+  transform-origin: left center;
+  content: '';
 }
 
 .activeFilters {
@@ -266,7 +304,7 @@
 
 .postContent {
   display: grid;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr auto auto;
   height: 100%;
 }
 
@@ -301,6 +339,12 @@
 .postCard p {
   margin-top: 0.5rem;
   color: var(--muted);
+}
+
+.postDate {
+  margin: 0 1rem 0.375rem;
+  color: var(--muted);
+  font-size: 0.875rem;
 }
 
 .detailsButton {
@@ -370,6 +414,16 @@
 .createPostIcon {
   font-size: 2.5rem;
   line-height: 1;
+}
+
+@media (max-width: 24rem) {
+  .controls .filterButton {
+    padding-inline: 0.5rem;
+  }
+
+  .searchInput {
+    padding-inline-end: 0.375rem;
+  }
 }
 
 @media (min-width: 48rem) {
