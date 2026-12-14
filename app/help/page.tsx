@@ -35,7 +35,7 @@ export default function HelpPage() {
               Until about 4th grade, I lived and attended school in a very small
               town (~10 students per grade level). I graduated from High School
               in Willows in 2020 before attending Montana State University in
-              Bozeman for computer engineering. Due to reasons I won't get into
+              Bozeman for computer engineering. Due to reasons I won&apos;t get into
               here, I did not finish my degree in computer engineering; in
               Spring of 2025, I transfered to CSU Chico and have been working
               towards a degree in Computer Science. In my spare time, I enjoy
@@ -76,10 +76,10 @@ export default function HelpPage() {
           </li>
           <li>
             <p>
-              Kong Meng Xiong: I'm a junior at California State University,
+              Kong Meng Xiong: I&apos;m a junior at California State University,
               Chico, majoring in Computer Science. My time at Chico has been an
-              incredible experience, and I've met so many unique and awesome
-              people. Working on this project, I've gained so much knowledge in
+              incredible experience, and I&apos;ve met so many unique and awesome
+              people. Working on this project, I&apos;ve gained so much knowledge in
               working together as a team, as well as additional computer skills.
               I grew up in Sacramento and had my first experience with coding in
               2nd grade. While the coding was simple, it sparked my love for the
