@@ -1,17 +1,19 @@
+import type { Prisma } from '../../generated/prisma/client'
+
 export type ProfilePostStatus = 'OPEN' | 'FULL' | 'FINISHED'
 
 export type ProfilePostRecord = {
   id: string
   title: string
   status: ProfilePostStatus
-  deadline: Date
+  expectedEndAt: Date | null
   scheduledAt: Date
   relationship: 'CREATED' | 'ATTENDING'
 }
 
 export type ProfilePost = Omit<
   ProfilePostRecord,
-  'relationship' | 'deadline' | 'scheduledAt'
+  'relationship' | 'expectedEndAt' | 'scheduledAt'
 > & {
   scheduledAt: string
 }
@@ -23,46 +25,36 @@ export type ProfilePosts = {
 }
 
 export interface ProfilePostSource {
-  listProfilePosts(userId: string): Promise<ProfilePostRecord[]>
+  listProfilePosts(userId: string, now: Date): Promise<ProfilePostRecord[]>
 }
 
 const databaseSource: ProfilePostSource = {
-  async listProfilePosts(userId) {
+  async listProfilePosts(userId, now) {
     const { prisma } = await import('../../lib/prisma')
+    const visibleBounties: Prisma.BountyWhereInput = {
+      OR: [
+        { status: 'FINISHED' },
+        { status: { in: ['OPEN', 'FULL'] }, expectedEndAt: { gt: now } },
+      ],
+    }
     const user = await prisma.user.findUnique({
       where: { id: userId },
       select: {
         postedBounties: {
-          where: {
-            OR: [
-              { status: 'FINISHED' },
-              {
-                status: { in: ['OPEN', 'FULL'] },
-                deadline: { gt: new Date() },
-              },
-            ],
-          },
+          where: visibleBounties,
           orderBy: { createdAt: 'desc' },
           select: {
             id: true,
             title: true,
             status: true,
-            deadline: true,
+            expectedEndAt: true,
             scheduledAt: true,
           },
         },
         volunteerAttendances: {
           where: {
             status: 'JOINED',
-            bounty: {
-              OR: [
-                { status: 'FINISHED' },
-                {
-                  status: { in: ['OPEN', 'FULL'] },
-                  deadline: { gt: new Date() },
-                },
-              ],
-            },
+            bounty: visibleBounties,
           },
           orderBy: { bounty: { scheduledAt: 'desc' } },
           select: {
@@ -71,7 +63,7 @@ const databaseSource: ProfilePostSource = {
                 id: true,
                 title: true,
                 status: true,
-                deadline: true,
+                expectedEndAt: true,
                 scheduledAt: true,
               },
             },
@@ -102,11 +94,16 @@ export async function getProfilePosts(
   source: ProfilePostSource = databaseSource,
   now = new Date(),
 ): Promise<ProfilePosts> {
-  const records = await source.listProfilePosts(userId)
+  const records = await source.listProfilePosts(userId, now)
   const posts: ProfilePosts = { created: [], signedUp: [], completed: [] }
 
   for (const record of records) {
-    if (record.status !== 'FINISHED' && record.deadline <= now) continue
+    if (
+      record.status !== 'FINISHED' &&
+      (record.expectedEndAt === null || record.expectedEndAt <= now)
+    ) {
+      continue
+    }
 
     const post: ProfilePost = {
       id: record.id,

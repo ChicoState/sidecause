@@ -49,6 +49,8 @@ Start local services with `npm run docker:up`, apply migrations with `npm run pr
 
 ## Change checklist
 
+The production Docker image runs `npm run prisma:deploy` before starting Next.js. Test startup changes against a disposable database.
+
 1. Keep scope aligned with the plan and avoid product implementation during infrastructure work.
 2. Update `.env.example`, README, and this file when commands, services, or prerequisites change.
 3. Run relevant verification and record anything blocked by a manual prerequisite.

@@ -78,6 +78,8 @@ npm run prisma:migrate -- --name describe_the_change
 
 Use `npm run prisma:deploy` to apply reviewed migrations to the local development database. For a remote deployment, run it only in a controlled workflow against the approved target—never against production from a workstation.
 
+The production Docker image applies pending Prisma migrations using `DATABASE_URL` before starting Next.js. Review pending migrations before deploying a new image and grant the startup database user the permissions those migrations require. If a migration fails, the container exits before opening its HTTP port.
+
 `npm run db:seed:examples` inserts or refreshes three local example bounties and a demo poster. It refuses database hosts other than localhost or the local Compose service, and can be rerun without duplicating the examples. `npm run db:reset-local:examples` is a separate local-only reset: it deletes every bounty and account in the configured local database, then recreates the synthetic poster and example bounties. It has the same local-host guard.
 
 ## CI and GitHub configuration

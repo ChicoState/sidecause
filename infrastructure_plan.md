@@ -40,7 +40,7 @@
 - **User files or object storage:** S3-compatible managed object storage for uploads and media.
 - **Local-development storage:** PostgreSQL and AIStor (MinIO's maintained S3-compatible successor) containers.
 - **Production hosting model:** Managed PostgreSQL and object-storage providers, selected alongside the container host.
-- **Schema and migration approach:** Select a TypeScript-compatible migration tool during implementation; run reviewed migrations before release deployment.
+- **Schema and migration approach:** Run reviewed Prisma migrations before serving a new release. The production container runs `prisma migrate deploy` at startup before launching Next.js. A release workflow may apply the same migrations before starting the container.
 - **Backup, export, or recovery approach:** Enable provider backups and define an account-data export policy before launch.
 - **Secrets and connection-string approach:** Keep database URLs, storage credentials, and auth secrets in local environment configuration and deployment secrets; never commit values.
 - **Reason this storage fits the access pattern:** It preserves each authenticated user's data across browsers and devices while supporting uploads.
