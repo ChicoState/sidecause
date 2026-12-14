@@ -17,7 +17,8 @@ CMD ["npm", "run", "dev"]
 
 FROM dependencies AS build
 COPY . .
-RUN npm run build
+# Next.js loads modules that initialize Prisma while collecting page data.
+RUN DATABASE_URL=postgresql://localhost:5432/sidecause npm run build
 
 FROM node:26.13.1-alpine3.23 AS production
 WORKDIR /app
@@ -28,7 +29,10 @@ RUN addgroup --system --gid 1001 nodejs \
 COPY --from=build --chown=nextjs:nodejs /workspace/package.json ./package.json
 COPY --from=build --chown=nextjs:nodejs /workspace/package-lock.json ./package-lock.json
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
+COPY --from=dependencies /workspace/node_modules/@prisma/engines ./node_modules/@prisma/engines
+COPY --from=dependencies /workspace/prisma.config.ts ./prisma.config.ts
+COPY --from=dependencies /workspace/prisma ./prisma
 COPY --from=build --chown=nextjs:nodejs /workspace/.next ./.next
 USER nextjs
 EXPOSE 3000
-CMD ["npm", "run", "start"]
+CMD ["sh", "-c", "npm run prisma:deploy && exec ./node_modules/.bin/next start"]

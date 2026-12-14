@@ -14,7 +14,7 @@ describe('getProfilePosts', () => {
             id: 'created',
             title: 'Host a park cleanup',
             status: 'OPEN',
-            deadline: new Date('2026-12-10T00:00:00.000Z'),
+            expectedEndAt: new Date('2026-12-12T12:00:00.000Z'),
             scheduledAt: new Date('2026-12-12T10:00:00.000Z'),
             relationship: 'CREATED',
           },
@@ -22,7 +22,7 @@ describe('getProfilePosts', () => {
             id: 'signed-up',
             title: 'Sort food donations',
             status: 'FULL',
-            deadline: new Date('2026-12-06T00:00:00.000Z'),
+            expectedEndAt: new Date('2026-12-08T12:00:00.000Z'),
             scheduledAt: new Date('2026-12-08T10:00:00.000Z'),
             relationship: 'ATTENDING',
           },
@@ -30,7 +30,7 @@ describe('getProfilePosts', () => {
             id: 'completed',
             title: 'Restore a trail',
             status: 'FINISHED',
-            deadline: new Date('2026-11-18T00:00:00.000Z'),
+            expectedEndAt: new Date('2026-11-20T12:00:00.000Z'),
             scheduledAt: new Date('2026-11-20T10:00:00.000Z'),
             relationship: 'ATTENDING',
           },
@@ -38,7 +38,9 @@ describe('getProfilePosts', () => {
       },
     }
 
-    await expect(getProfilePosts('member-1', source)).resolves.toEqual({
+    await expect(
+      getProfilePosts('member-1', source, new Date('2026-12-08T11:00:00.000Z')),
+    ).resolves.toEqual({
       created: [
         {
           id: 'created',
@@ -66,24 +68,31 @@ describe('getProfilePosts', () => {
     })
   })
 
-  it('omits open or full posts whose signup deadline has passed', async () => {
-    const source: ProfilePostSource = {
-      async listProfilePosts() {
-        return [
-          {
-            id: 'expired',
-            title: 'Past park cleanup',
-            status: 'OPEN',
-            deadline: new Date('2026-01-01T00:00:00.000Z'),
-            scheduledAt: new Date('2026-01-02T10:00:00.000Z'),
-            relationship: 'CREATED',
-          },
-        ]
-      },
-    }
+  it.each([new Date('2026-02-01T00:00:00.000Z'), null])(
+    'omits active posts with an elapsed or missing expected end time (%s)',
+    async (expectedEndAt) => {
+      const source: ProfilePostSource = {
+        async listProfilePosts() {
+          return [
+            {
+              id: 'expired',
+              title: 'Past park cleanup',
+              status: 'OPEN',
+              expectedEndAt,
+              scheduledAt: new Date('2026-01-31T10:00:00.000Z'),
+              relationship: 'CREATED',
+            },
+          ]
+        },
+      }
 
-    await expect(
-      getProfilePosts('member-1', source, new Date('2026-02-01T00:00:00.000Z')),
-    ).resolves.toEqual({ created: [], signedUp: [], completed: [] })
-  })
+      await expect(
+        getProfilePosts(
+          'member-1',
+          source,
+          new Date('2026-02-01T00:00:00.000Z'),
+        ),
+      ).resolves.toEqual({ created: [], signedUp: [], completed: [] })
+    },
+  )
 })
